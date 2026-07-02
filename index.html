@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genetics Examination · Module 2 · Grade 9 Science</title>
+<style>
+  :root{
+    --primary:#1a3a5c;
+    --primary-light:#2c5282;
+    --primary-dark:#0f2440;
+    --accent:#b8860b;
+    --accent-light:#d4a017;
+    --bg:#faf8f5;
+    --bg-card:#ffffff;
+    --bg-soft:#f4efe4;
+    --text:#1a1a1a;
+    --text-muted:#5a5a5a;
+    --border:#d4cfc4;
+    --border-strong:#8a7d65;
+    --success:#2d7a3d;
+    --success-bg:#e8f3ea;
+    --warning:#c97c1e;
+    --warning-bg:#fdf2e0;
+    --danger:#a82828;
+    --danger-bg:#fae6e6;
+    --info:#1a3a5c;
+    --info-bg:#e8eef5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Times New Roman',Times,serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    font-size:17px;
+    min-height:100vh;
+    background-image:
+      radial-gradient(circle at 8% 18%, rgba(184,134,11,0.05) 0%, transparent 38%),
+      radial-gradient(circle at 92% 82%, rgba(26,58,92,0.05) 0%, transparent 38%),
+      linear-gradient(180deg, #faf8f5 0%, #f5f1e8 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+  /* Hide all screens by default; JS will reveal */
+  .screen{display:none;animation:fadeIn .45s ease}
+  .screen.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  @keyframes pulseRed{0%,100%{background:#a82828}50%{background:#c63838}}
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+  /* ============ COVER PAGE ============ */
+  .cover-wrap{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 18px;
+  }
+  .cover-card{
+    max-width:780px;width:100%;background:var(--bg-card);
+    border:1px solid var(--border-strong);
+    box-shadow:0 18px 60px rgba(26,58,92,0.18), 0 2px 0 rgba(184,134,11,0.4) inset;
+    border-radius:6px;overflow:hidden;position:relative;
+  }
+  .cover-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:6px;
+    background:linear-gradient(90deg,var(--primary) 0%,var(--accent) 50%,var(--primary) 100%);
+  }
+  .cover-card::after{
+    content:"";position:absolute;bottom:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent) 0%,var(--primary) 50%,var(--accent) 100%);
+  }
+  .cover-inner{padding:48px 52px 40px}
+  .cover-eyebrow{
+    text-align:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);font-weight:bold;margin-bottom:8px;
+  }
+  .cover-title{
+    text-align:center;font-size:32px;color:var(--primary);font-weight:bold;
+    line-height:1.25;margin-bottom:6px;
+  }
+  .cover-subtitle{
+    text-align:center;font-size:15px;color:var(--text-muted);font-style:italic;
+    margin-bottom:28px;
+  }
+  .cover-helix{
+    display:block;margin:0 auto 22px;width:90px;height:90px;
+  }
+  .cover-meta{
+    background:var(--bg-soft);border:1px solid var(--border);
+    padding:18px 22px;margin-bottom:28px;border-radius:4px;
+  }
+  .cover-meta-row{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px}
+  .cover-meta-row div{flex:1;min-width:180px}
+  .cover-meta-row strong{color:var(--primary)}
+  .cover-form{display:grid;gap:18px;margin-bottom:24px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .form-field label{
+    display:block;font-size:13px;font-weight:bold;color:var(--primary);
+    margin-bottom:6px;letter-spacing:0.4px;
+  }
+  .form-field label .req{color:var(--danger);margin-left:2px}
+  .form-field input,.form-field select{
+    width:100%;padding:11px 14px;font-family:'Times New Roman',Times,serif;
+    font-size:16px;border:1px solid var(--border-strong);border-radius:4px;
+    background:#fff;color:var(--text);transition:border-color .2s, box-shadow .2s;
+  }
+  .form-field input:focus,.form-field select:focus{
+    outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,0.12);
+  }
+  .cover-actions{display:flex;justify-content:center;margin-top:8px}
+  .btn{
+    font-family:'Times New Roman',Times,serif;font-size:16px;font-weight:bold;
+    padding:13px 30px;border-radius:4px;cursor:pointer;border:none;
+    transition:all .2s;letter-spacing:0.5px;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{
+    background:linear-gradient(180deg,var(--primary) 0%,var(--primary-dark) 100%);
+    color:#fff;border:1px solid var(--primary-dark);
+    box-shadow:0 3px 0 var(--primary-dark), 0 4px 12px rgba(26,58,92,0.25);
+  }
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--primary-dark), 0 6px 16px rgba(26,58,92,0.3)}
+  .btn-primary:active{transform:translateY(1px);box-shadow:0 1px 0 var(--primary-dark)}
+  .btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .btn-accent{
+    background:linear-gradient(180deg,var(--accent-light) 0%,var(--accent) 100%);
+    color:#fff;border:1px solid var(--accent);
+    box-shadow:0 3px 0 #8a6608, 0 4px 12px rgba(184,134,11,0.25);
+  }
+  .btn-accent:hover{transform:translateY(-1px)}
+  .btn-ghost{
+    background:transparent;color:var(--primary);border:1px solid var(--primary);
+  }
+  .btn-ghost:hover{background:var(--info-bg)}
+
+  /* ============ INSTRUCTIONS PAGE ============ */
+  .instructions-wrap{max-width:820px;margin:0 auto;padding:36px 20px}
+  .inst-card{background:var(--bg-card);border:1px solid var(--border-strong);border-radius:6px;padding:40px 44px;box-shadow:0 12px 40px rgba(26,58,92,0.12)}
+  .inst-header{text-align:center;margin-bottom:28px}
+  .inst-header h1{color:var(--primary);font-size:28px;margin-bottom:4px}
+  .inst-header p{color:var(--text-muted);font-style:italic}
+  .inst-section{margin-bottom:22px}
+  .inst-section h3{
+    color:var(--primary);font-size:18px;margin-bottom:10px;
+    padding-bottom:6px;border-bottom:2px solid var(--accent);
+    display:inline-block;
+  }
+  .inst-list{list-style:none;padding-left:0}
+  .inst-list li{
+    padding:8px 0 8px 32px;position:relative;font-size:16px;
+    border-bottom:1px dashed var(--border);
+  }
+  .inst-list li:last-child{border-bottom:none}
+  .inst-list li::before{
+    content:"▸";position:absolute;left:8px;top:8px;color:var(--accent);
+    font-weight:bold;font-size:18px;
+  }
+  .inst-warn{
+    background:var(--warning-bg);border-left:4px solid var(--warning);
+    padding:14px 18px;margin:18px 0;border-radius:0 4px 4px 0;
+  }
+  .inst-warn strong{color:var(--warning)}
+  .inst-confirm{
+    background:var(--info-bg);border:1px solid var(--primary);
+    padding:18px 20px;border-radius:4px;margin:22px 0;
+  }
+  .inst-confirm label{
+    display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px;
+  }
+  .inst-confirm input[type=checkbox]{
+    width:20px;height:20px;margin-top:2px;accent-color:var(--primary);flex-shrink:0;
+  }
+  .inst-meta{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0;
+  }
+  .inst-meta-box{
+    background:var(--bg-soft);border:1px solid var(--border);
+    padding:14px;text-align:center;border-radius:4px;
+  }
+  .inst-meta-box .num{font-size:24px;color:var(--primary);font-weight:bold;display:block}
+  .inst-meta-box .lbl{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+
+  /* ============ EXAM PAGE ============ */
+  .exam-header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,var(--primary) 0%,var(--primary-dark) 100%);
+    color:#fff;padding:12px 24px;
+    box-shadow:0 2px 12px rgba(0,0,0,0.2);
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+  }
+  .exam-header-brand{display:flex;align-items:center;gap:12px;font-size:14px}
+  .exam-header-brand .dot{
+    width:10px;height:10px;border-radius:50%;background:var(--accent-light);
+    box-shadow:0 0 8px var(--accent-light);
+  }
+  .exam-header-brand strong{font-size:15px;letter-spacing:0.5px}
+  .exam-header-right{display:flex;align-items:center;gap:22px}
+  .timer-box{
+    display:flex;align-items:center;gap:10px;
+    background:rgba(0,0,0,0.25);padding:8px 16px;border-radius:4px;
+    border:1px solid rgba(255,255,255,0.18);
+  }
+  .timer-box.warning{background:rgba(201,124,30,0.5);border-color:rgba(255,255,255,0.4);animation:pulse 1.5s ease-in-out infinite}
+  .timer-box.danger{background:rgba(168,40,40,0.7);border-color:rgba(255,255,255,0.5);animation:pulseRed 1s ease-in-out infinite}
+  .timer-icon{font-size:18px}
+  .timer-display{font-family:'Times New Roman',Times,serif;font-size:22px;font-weight:bold;letter-spacing:1.5px;min-width:90px;text-align:center}
+  .timer-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;opacity:0.8}
+  .violation-pill{
+    background:rgba(184,134,11,0.3);border:1px solid var(--accent-light);
+    padding:6px 12px;border-radius:14px;font-size:12px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .violation-pill.danger{background:rgba(168,40,40,0.5);border-color:#ff8888}
+  .progress-track{
+    height:4px;background:rgba(255,255,255,0.15);position:relative;overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-light) 100%);
+    transition:width .4s ease;width:0%;
+  }
+  .progress-fill.warning{background:linear-gradient(90deg,var(--warning) 0%,#e09b3e 100%)}
+  .progress-fill.danger{background:linear-gradient(90deg,var(--danger) 0%,#d04545 100%)}
+
+  .exam-main{max-width:880px;margin:28px auto;padding:0 20px}
+  .question-card{
+    background:var(--bg-card);border:1px solid var(--border-strong);
+    border-radius:6px;padding:34px 38px;
+    box-shadow:0 8px 28px rgba(26,58,92,0.10);
+    position:relative;overflow:hidden;
+  }
+  .question-card::before{
+    content:"";position:absolute;top:0;left:0;width:5px;height:100%;
+    background:var(--accent);
+  }
+  .q-meta{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:14px;flex-wrap:wrap;gap:10px;
+  }
+  .q-num{
+    font-size:14px;color:var(--accent);font-weight:bold;
+    letter-spacing:1.5px;text-transform:uppercase;
+  }
+  .q-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .q-tag{
+    font-size:11px;padding:3px 9px;border-radius:10px;
+    background:var(--bg-soft);color:var(--primary);font-weight:bold;
+    border:1px solid var(--border);letter-spacing:0.4px;
+  }
+  .q-tag.bloom{background:var(--info-bg);border-color:var(--primary)}
+  .q-tag.ksa{background:var(--warning-bg);border-color:var(--warning);color:var(--warning)}
+  .q-tag.marks{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+  .section-banner{
+    background:linear-gradient(90deg,var(--primary) 0%,var(--primary-light) 100%);
+    color:#fff;padding:14px 20px;border-radius:4px;margin:-10px -10px 22px;
+    margin-top:0;
+  }
+  .section-banner h2{font-size:18px;letter-spacing:0.5px}
+  .section-banner p{font-size:13px;opacity:0.9;font-style:italic;margin-top:2px}
+  .q-text{
+    font-size:18px;line-height:1.6;color:var(--text);margin-bottom:22px;
+    font-weight:500;
+  }
+  .q-passage{
+    background:var(--bg-soft);border:1px dashed var(--border-strong);
+    padding:18px 22px;border-radius:4px;margin-bottom:20px;
+    font-size:16px;line-height:1.9;color:var(--text);
+  }
+  .q-passage .blank{
+    display:inline-block;min-width:80px;padding:2px 8px;margin:0 4px;
+    border-bottom:2px solid var(--primary);text-align:center;
+    font-weight:bold;color:var(--primary);background:rgba(184,134,11,0.1);
+    border-radius:3px 3px 0 0;
+  }
+  .q-passage .blank.current{
+    background:rgba(184,134,11,0.25);border-bottom-color:var(--accent);
+    color:var(--accent);
+  }
+  .q-passage .blank.filled{background:var(--success-bg);border-bottom-color:var(--success);color:var(--success)}
+
+  /* MCQ options */
+  .mcq-options{display:grid;gap:12px;margin-top:8px}
+  .mcq-option{
+    display:flex;align-items:flex-start;gap:14px;padding:14px 18px;
+    border:1.5px solid var(--border);border-radius:5px;cursor:pointer;
+    transition:all .18s;background:#fff;font-size:16px;
+  }
+  .mcq-option:hover{border-color:var(--primary);background:var(--info-bg)}
+  .mcq-option.selected{
+    border-color:var(--primary);background:var(--info-bg);
+    box-shadow:0 0 0 3px rgba(26,58,92,0.1);
+  }
+  .mcq-option input{display:none}
+  .mcq-letter{
+    width:34px;height:34px;border-radius:50%;border:2px solid var(--border-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:bold;font-size:16px;color:var(--primary);flex-shrink:0;
+    background:#fff;transition:all .18s;
+  }
+  .mcq-option.selected .mcq-letter{
+    background:var(--primary);color:#fff;border-color:var(--primary);
+  }
+  .mcq-text{flex:1;padding-top:5px}
+
+  /* Gap-fill input */
+  .gapfill-input{
+    width:100%;max-width:340px;padding:12px 16px;
+    font-family:'Times New Roman',Times,serif;font-size:18px;
+    border:2px solid var(--border-strong);border-radius:4px;
+    background:#fff;text-align:center;letter-spacing:1px;
+    transition:all .2s;
+  }
+  .gapfill-input:focus{
+    outline:none;border-color:var(--accent);background:rgba(184,134,11,0.06);
+    box-shadow:0 0 0 3px rgba(184,134,11,0.15);
+  }
+
+  /* Punnett square */
+  .punnett-wrap{
+    display:grid;grid-template-columns:1fr;gap:18px;margin:18px 0;
+  }
+  .punnett-scenario{
+    background:var(--bg-soft);border-left:4px solid var(--primary);
+    padding:14px 18px;border-radius:0 4px 4px 0;font-size:15px;
+  }
+  .punnett-scenario strong{color:var(--primary)}
+  .punnett-table{
+    display:grid;grid-template-columns:80px 1fr 1fr;gap:4px;
+    max-width:480px;margin:0 auto;
+  }
+  .punnett-cell{
+    padding:14px 10px;text-align:center;font-size:16px;
+    border:1.5px solid var(--border-strong);background:#fff;
+    border-radius:3px;min-height:56px;display:flex;align-items:center;justify-content:center;
+    font-weight:500;
+  }
+  .punnett-cell.header{
+    background:var(--primary);color:#fff;font-weight:bold;
+    font-style:italic;font-size:18px;
+  }
+  .punnett-cell.gamete{
+    background:var(--bg-soft);font-weight:bold;font-style:italic;color:var(--primary);
+    font-size:18px;
+  }
+  .punnett-cell.empty-x{
+    background:rgba(184,134,11,0.15);border:2px dashed var(--accent);
+    font-weight:bold;color:var(--accent);
+    flex-direction:column;gap:6px;padding:8px 6px;min-height:72px;
+  }
+  .punnett-cell.empty-x .box-label{
+    font-size:11px;text-transform:uppercase;letter-spacing:1.5px;
+    color:var(--accent);font-weight:bold;
+  }
+  .punnett-cell.empty-x input{
+    width:90%;min-width:60px;padding:6px 8px;
+    border:1.5px solid var(--accent);background:#fff;text-align:center;
+    font-family:'Times New Roman',Times,serif;font-size:15px;font-weight:bold;
+    color:var(--primary);outline:none;border-radius:3px;
+    transition:all .2s;
+  }
+  .punnett-cell.empty-x input:focus{
+    border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,0.15);
+    background:#fff;
+  }
+  .punnett-cell.empty-x input::placeholder{color:#c4b896;font-weight:normal;font-size:13px}
+
+  /* Section C inputs */
+  .input-group{margin-bottom:18px}
+  .input-group label{
+    display:block;font-weight:bold;color:var(--primary);font-size:14px;
+    margin-bottom:6px;letter-spacing:0.4px;
+  }
+  .input-group input[type=text],.input-group textarea{
+    width:100%;padding:11px 14px;font-family:'Times New Roman',Times,serif;
+    font-size:16px;border:1.5px solid var(--border-strong);border-radius:4px;
+    background:#fff;color:var(--text);transition:all .2s;
+  }
+  .input-group input[type=text]:focus,.input-group textarea:focus{
+    outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,0.10);
+  }
+  .input-group textarea{resize:vertical;min-height:130px;line-height:1.7}
+  .input-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  /* Figure 1 (Master Equation) */
+  .figure-box{
+    background:linear-gradient(135deg,var(--bg-soft) 0%,#ede4d0 100%);
+    border:1px solid var(--border-strong);border-radius:6px;
+    padding:22px;margin:18px 0;text-align:center;
+  }
+  .figure-caption{
+    font-size:13px;color:var(--text-muted);font-style:italic;margin-bottom:14px;
+    text-transform:uppercase;letter-spacing:1.5px;
+  }
+  .master-eq{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    flex-wrap:wrap;font-size:18px;
+  }
+  .master-eq .term{
+    background:#fff;padding:10px 18px;border-radius:4px;
+    border:1.5px solid var(--primary);font-weight:bold;color:var(--primary);
+    box-shadow:0 2px 6px rgba(0,0,0,0.06);
+  }
+  .master-eq .op{
+    font-size:24px;color:var(--accent);font-weight:bold;
+  }
+  .master-eq .result{
+    background:var(--primary);color:#fff;padding:10px 18px;border-radius:4px;
+    font-weight:bold;box-shadow:0 2px 8px rgba(26,58,92,0.3);
+  }
+  .master-eq-quote{
+    margin-top:14px;font-style:italic;color:var(--text-muted);font-size:15px;
+  }
+
+  /* Exam footer / Next button */
+  .exam-footer{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:28px;padding-top:22px;border-top:1px solid var(--border);
+  }
+  .footer-info{font-size:13px;color:var(--text-muted)}
+  .footer-info strong{color:var(--primary)}
+  .next-btn-wrap{display:flex;align-items:center;gap:10px}
+  .answered-indicator{
+    width:8px;height:8px;border-radius:50%;background:var(--border);
+    transition:all .2s;
+  }
+  .answered-indicator.yes{background:var(--success);box-shadow:0 0 6px var(--success)}
+
+  /* Anti-cheat modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(15,36,64,0.85);
+    display:none;align-items:center;justify-content:center;z-index:9999;
+    backdrop-filter:blur(4px);
+  }
+  .modal-overlay.show{display:flex;animation:fadeIn .25s ease}
+  .modal-card{
+    background:#fff;border-radius:6px;max-width:480px;width:90%;
+    padding:32px 34px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    border-top:5px solid var(--danger);
+  }
+  .modal-icon{
+    width:64px;height:64px;margin:0 auto 16px;
+    background:var(--danger-bg);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--danger);font-size:32px;font-weight:bold;
+  }
+  .modal-card h3{color:var(--danger);font-size:22px;margin-bottom:10px}
+  .modal-card p{color:var(--text-muted);font-size:15px;margin-bottom:18px;line-height:1.6}
+  .modal-violation-count{
+    background:var(--danger-bg);padding:10px 16px;border-radius:4px;
+    margin:14px 0;font-size:14px;color:var(--danger);font-weight:bold;
+  }
+
+  /* ============ SUBMISSION PAGE ============ */
+  .submission-wrap{max-width:880px;margin:0 auto;padding:40px 20px}
+  .submission-card{
+    background:var(--bg-card);border:1px solid var(--border-strong);
+    border-radius:6px;padding:42px 48px;box-shadow:0 12px 40px rgba(26,58,92,0.12);
+    text-align:center;
+  }
+  .submission-icon{
+    width:84px;height:84px;margin:0 auto 18px;
+    background:var(--success-bg);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--success);font-size:44px;
+  }
+  .submission-card h1{color:var(--primary);font-size:30px;margin-bottom:6px}
+  .submission-card .subtitle{color:var(--text-muted);font-style:italic;margin-bottom:28px}
+  .score-display{
+    background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);
+    color:#fff;padding:24px;border-radius:6px;margin:24px 0;
+    box-shadow:0 8px 24px rgba(26,58,92,0.25);
+  }
+  .score-display .score-num{font-size:54px;font-weight:bold;letter-spacing:1px}
+  .score-display .score-out{font-size:24px;opacity:0.85}
+  .score-display .score-grade{
+    display:inline-block;margin-top:8px;padding:4px 16px;
+    background:var(--accent);color:#fff;border-radius:14px;font-size:14px;
+    font-weight:bold;letter-spacing:1px;
+  }
+  .summary-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0;
+  }
+  .summary-box{
+    background:var(--bg-soft);border:1px solid var(--border);
+    padding:14px 10px;border-radius:4px;
+  }
+  .summary-box .num{font-size:22px;color:var(--primary);font-weight:bold;display:block}
+  .summary-box .lbl{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;display:block}
+  .summary-box.warn .num{color:var(--warning)}
+  .summary-box.danger .num{color:var(--danger)}
+
+  .section-summary{margin:24px 0;text-align:left}
+  .section-summary h3{
+    color:var(--primary);font-size:18px;margin-bottom:12px;
+    padding-bottom:6px;border-bottom:2px solid var(--accent);display:inline-block;
+  }
+  .section-bar{
+    display:grid;grid-template-columns:140px 1fr 70px;gap:12px;align-items:center;
+    padding:10px 0;border-bottom:1px dashed var(--border);
+  }
+  .section-bar .name{font-weight:bold;color:var(--primary);font-size:14px}
+  .section-bar .bar-track{
+    height:18px;background:var(--bg-soft);border-radius:9px;overflow:hidden;
+    border:1px solid var(--border);
+  }
+  .section-bar .bar-fill{
+    height:100%;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-light) 100%);
+    transition:width .8s ease;display:flex;align-items:center;justify-content:flex-end;
+    padding-right:8px;color:#fff;font-size:11px;font-weight:bold;
+  }
+  .section-bar .bar-fill.low{background:linear-gradient(90deg,var(--danger) 0%,#d04545 100%)}
+  .section-bar .bar-fill.mid{background:linear-gradient(90deg,var(--warning) 0%,#e09b3e 100%)}
+  .section-bar .pct{font-weight:bold;color:var(--primary);text-align:right;font-size:14px}
+
+  .submission-actions{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .submission-note{
+    margin-top:18px;font-size:13px;color:var(--text-muted);font-style:italic;
+  }
+
+  /* Cheating submission banner */
+  .cheat-banner{
+    background:var(--danger-bg);border:2px solid var(--danger);
+    padding:14px 18px;border-radius:4px;margin:18px 0;color:var(--danger);
+    font-weight:bold;text-align:left;
+  }
+
+  /* Responsive */
+  @media (max-width:700px){
+    .cover-inner{padding:32px 24px}
+    .cover-title{font-size:24px}
+    .form-row,.input-row{grid-template-columns:1fr}
+    .inst-meta{grid-template-columns:1fr}
+    .summary-grid{grid-template-columns:repeat(2,1fr)}
+    .question-card{padding:24px 20px}
+    .exam-header{padding:10px 14px;flex-wrap:wrap;gap:10px}
+    .exam-header-brand{font-size:12px}
+    .timer-display{font-size:18px;min-width:75px}
+    .punnett-table{grid-template-columns:60px 1fr 1fr;font-size:14px}
+    .section-bar{grid-template-columns:100px 1fr 50px;font-size:12px}
+  }
+
+  /* Print-friendly Word download note */
+  .download-card{
+    background:var(--info-bg);border:1px solid var(--primary);
+    padding:18px 20px;border-radius:4px;margin:18px 0;text-align:left;
+  }
+  .download-card h4{color:var(--primary);font-size:15px;margin-bottom:6px}
+  .download-card p{font-size:13px;color:var(--text-muted);margin:0}
+</style>
+</head>
+<body>
+
+<!-- ====================== COVER PAGE ====================== -->
+<div id="screen-cover" class="screen active">
+  <div class="cover-wrap">
+    <div class="cover-card">
+      <div class="cover-inner">
+        <div class="cover-eyebrow">Springer Nature Academic Assessment Series</div>
+        <h1 class="cover-title">Laws of Genetics &amp; The Genetic Blueprint</h1>
+        <p class="cover-subtitle">Patterns of Inheritance · Module 2 (Lessons 5–8) · Grade 9 Science</p>
+
+        <svg class="cover-helix" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#1a3a5c" stroke-width="2" fill="none">
+            <path d="M20,10 Q50,30 20,50 Q50,70 20,90" />
+            <path d="M80,10 Q50,30 80,50 Q50,70 80,90" />
+          </g>
+          <g stroke="#b8860b" stroke-width="1.5">
+            <line x1="22" y1="15" x2="78" y2="15"/>
+            <line x1="30" y1="25" x2="70" y2="25"/>
+            <line x1="35" y1="35" x2="65" y2="35"/>
+            <line x1="35" y1="45" x2="65" y2="45"/>
+            <line x1="30" y1="55" x2="70" y2="55"/>
+            <line x1="22" y1="65" x2="78" y2="65"/>
+            <line x1="30" y1="75" x2="70" y2="75"/>
+            <line x1="35" y1="85" x2="65" y2="85"/>
+          </g>
+        </svg>
+
+        <div class="cover-meta">
+          <div class="cover-meta-row">
+            <div><strong>Course:</strong> Grade 9 Science — Biology</div>
+            <div><strong>Module:</strong> 2 (Lessons 5–8)</div>
+            <div><strong>Maximum Marks:</strong> 20</div>
+            <div><strong>Duration:</strong> 20 Minutes</div>
+            <div><strong>Format:</strong> Online · Secured</div>
+            <div><strong>Question Count:</strong> 15</div>
+          </div>
+        </div>
+
+        <div class="cover-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Student Full Name <span class="req">*</span></label>
+              <input type="text" id="studentName" placeholder="e.g., Aisha Rahman" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label>Roll Number <span class="req">*</span></label>
+              <input type="text" id="studentRoll" placeholder="e.g., G9-SCI-042" autocomplete="off">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Date of Examination <span class="req">*</span></label>
+              <input type="date" id="studentDate">
+            </div>
+            <div class="form-field">
+              <label>Class / Section</label>
+              <input type="text" id="studentClass" placeholder="e.g., Grade 9 — Section B" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-actions">
+          <button class="btn btn-primary" id="coverNextBtn" onclick="goToInstructions()">
+            Proceed to Instructions →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== INSTRUCTIONS PAGE ====================== -->
+<div id="screen-instructions" class="screen">
+  <div class="instructions-wrap">
+    <div class="inst-card">
+      <div class="inst-header">
+        <h1>Examination Instructions</h1>
+        <p>Please read carefully before beginning the assessment</p>
+      </div>
+
+      <div class="inst-meta">
+        <div class="inst-meta-box">
+          <span class="num">20</span>
+          <span class="lbl">Minutes Duration</span>
+        </div>
+        <div class="inst-meta-box">
+          <span class="num">15</span>
+          <span class="lbl">Questions Total</span>
+        </div>
+        <div class="inst-meta-box">
+          <span class="num">20</span>
+          <span class="lbl">Maximum Marks</span>
+        </div>
+      </div>
+
+      <div class="inst-section">
+        <h3>General Instructions</h3>
+        <ul class="inst-list">
+          <li>This examination contains <strong>15 questions</strong> across four sections (A, B, C, D). Total marks: 20.</li>
+          <li>The timer begins the moment you click <strong>"Start Examination"</strong>. The exam auto-submits when time expires.</li>
+          <li>You must answer each question before proceeding. Click <strong>"Next"</strong> to advance.</li>
+          <li>Once you advance to the next question, you <strong>cannot return</strong> to previous questions.</li>
+          <li>Section A: Select one option (A–D). Section B: Type exactly ONE word per blank.</li>
+          <li>Section C: Analyse the Punnett square and enter genotypes, justifications, and probability.</li>
+          <li>Section D: Write structured analytical responses in the text areas provided.</li>
+        </ul>
+      </div>
+
+      <div class="inst-section">
+        <h3>Academic Integrity &amp; Anti-Cheating Protocol</h3>
+        <ul class="inst-list">
+          <li>The examination will launch in <strong>fullscreen mode</strong>. Exiting fullscreen is logged.</li>
+          <li><strong>Switching browser tabs</strong>, opening new windows, or minimising the browser is detected and logged.</li>
+          <li><strong>Right-click</strong>, <strong>copy</strong>, <strong>paste</strong>, and <strong>cut</strong> are disabled throughout the exam.</li>
+          <li>Developer-tools shortcuts (F12, Ctrl+Shift+I, Ctrl+U) are blocked.</li>
+          <li>After <strong>3 integrity violations</strong>, the exam will auto-submit and flag your record for review.</li>
+        </ul>
+      </div>
+
+      <div class="inst-warn">
+        <strong>⚠ Notice:</strong> All violations are timestamped and recorded in your grading report. Maintain focus on the exam window at all times.
+      </div>
+
+      <div class="inst-confirm">
+        <label>
+          <input type="checkbox" id="confirmCheck" onchange="toggleStartBtn()">
+          <span>I have read and understood all instructions. I understand that exiting fullscreen, switching tabs, or attempting to bypass the anti-cheating measures will be logged and may result in automatic submission of my examination. I am ready to begin.</span>
+        </label>
+      </div>
+
+      <div class="cover-actions">
+        <button class="btn btn-ghost" onclick="goBackToCover()">← Back</button>
+        <button class="btn btn-primary" id="startExamBtn" onclick="startExam()" disabled>
+          Start Examination →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== EXAM PAGE ====================== -->
+<div id="screen-exam" class="screen">
+  <div class="exam-header">
+    <div class="exam-header-brand">
+      <span class="dot"></span>
+      <strong>GENETICS EXAM</strong>
+      <span style="opacity:0.7">| Module 2 · Grade 9</span>
+    </div>
+    <div class="exam-header-right">
+      <div class="violation-pill" id="violationPill">
+        <span>⚠</span>
+        <span>Violations: <strong id="violationCount">0</strong>/3</span>
+      </div>
+      <div class="timer-box" id="timerBox">
+        <span class="timer-icon">⏱</span>
+        <div>
+          <div class="timer-label">Time Remaining</div>
+          <div class="timer-display" id="timerDisplay">20:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="exam-main">
+    <div class="question-card" id="questionCard">
+      <!-- Question content rendered dynamically -->
+    </div>
+
+    <div class="exam-footer">
+      <div class="footer-info">
+        Question <strong id="currentQNum">1</strong> of <strong>15</strong> ·
+        Answered: <strong id="answeredStatus">No</strong>
+      </div>
+      <div class="next-btn-wrap">
+        <span class="answered-indicator" id="answeredDot"></span>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== SUBMISSION PAGE ====================== -->
+<div id="screen-submission" class="screen">
+  <div class="submission-wrap">
+    <div class="submission-card">
+      <div class="submission-icon" id="submissionIcon">✓</div>
+      <h1 id="submissionTitle">Examination Submitted</h1>
+      <p class="subtitle" id="submissionSubtitle">Your responses have been evaluated automatically</p>
+
+      <div id="cheatBannerContainer"></div>
+
+      <div class="score-display">
+        <div>
+          <span class="score-num" id="finalScore">0</span>
+          <span class="score-out">/ 20</span>
+        </div>
+        <div class="score-grade" id="finalGrade">GRADE</div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-box">
+          <span class="num" id="correctCount">0</span>
+          <span class="lbl">Correct Answers</span>
+        </div>
+        <div class="summary-box">
+          <span class="num" id="partialCount">0</span>
+          <span class="lbl">Partial Credit</span>
+        </div>
+        <div class="summary-box warn">
+          <span class="num" id="incorrectCount">0</span>
+          <span class="lbl">Incorrect / Blank</span>
+        </div>
+        <div class="summary-box" id="violationsBox">
+          <span class="num" id="violationsCount">0</span>
+          <span class="lbl">Integrity Violations</span>
+        </div>
+      </div>
+
+      <div class="section-summary" id="sectionSummary"></div>
+
+      <div class="download-card">
+        <h4>📄 Detailed Grading Report Available</h4>
+        <p>Download the comprehensive Word document containing question-wise strengths, weaknesses, areas for improvement, performance charts, and personalised study recommendations.</p>
+      </div>
+
+      <div class="submission-actions">
+        <button class="btn btn-accent" onclick="downloadGradingReport()">
+          📥 Download Grading Report (Word)
+        </button>
+        <button class="btn btn-ghost" onclick="location.reload()">↻ Retake Exam</button>
+      </div>
+
+      <p class="submission-note">
+        Report generated locally in your browser. No data transmitted to any server.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== ANTI-CHEAT MODAL ====================== -->
+<div class="modal-overlay" id="cheatModal">
+  <div class="modal-card">
+    <div class="modal-icon">⚠</div>
+    <h3 id="cheatModalTitle">Integrity Violation Detected</h3>
+    <p id="cheatModalMessage">You have switched away from the exam window. This action has been logged.</p>
+    <div class="modal-violation-count" id="cheatModalCount">
+      Violations: 0 of 3
+    </div>
+    <button class="btn btn-primary" onclick="closeCheatModal()">
+      Acknowledge &amp; Resume
+    </button>
+  </div>
+</div>
+
+<script>
+/* =================================================================
+   EXAM PACK — GENETICS MODULE 2
+   ================================================================= */
+
+// ----- QUESTION DATA -----
+const QUESTIONS = [
+  // ============ SECTION A — MCQ ============
+  {
+    id: 1, section: 'A', type: 'mcq', marks: 1, bloom: 'Remembering', ksa: 'K',
+    text: "According to Mendel's Law of Segregation, what occurs during gamete formation via meiosis?",
+    options: [
+      { letter: 'A', text: 'Alleles blend together to form new allele combinations' },
+      { letter: 'B', text: 'Alleles separate so each gamete carries only one allele per gene' },
+      { letter: 'C', text: 'Alleles duplicate themselves to maintain diploid number' },
+      { letter: 'D', text: 'Alleles mutate to increase genetic variation' }
+    ],
+    correct: 'B',
+    explanation: "Law of Segregation: alleles separate during meiosis so each gamete carries one allele per gene.",
+    keywords: []
+  },
+  {
+    id: 2, section: 'A', type: 'mcq', marks: 1, bloom: 'Understanding', ksa: 'K',
+    text: "Which cross type is structurally required to demonstrate the Law of Independent Assortment?",
+    options: [
+      { letter: 'A', text: 'Monohybrid cross' },
+      { letter: 'B', text: 'Test cross' },
+      { letter: 'C', text: 'Dihybrid or higher-order cross' },
+      { letter: 'D', text: 'Back cross' }
+    ],
+    correct: 'C',
+    explanation: "Independent Assortment requires tracking ≥2 traits simultaneously; only dihybrid/higher crosses reveal random allele combination.",
+    keywords: []
+  },
+  {
+    id: 3, section: 'A', type: 'mcq', marks: 1, bloom: 'Understanding', ksa: 'S',
+    text: "A plant exhibits genotype 'Tt' for height. Which law determines its tall phenotype?",
+    options: [
+      { letter: 'A', text: 'Law of Segregation' },
+      { letter: 'B', text: 'Law of Independent Assortment' },
+      { letter: 'C', text: 'Law of Incomplete Dominance' },
+      { letter: 'D', text: 'Law of Dominance' }
+    ],
+    correct: 'D',
+    explanation: "The Law of Dominance explains why Tt is tall — one dominant allele masks the recessive.",
+    keywords: []
+  },
+  {
+    id: 4, section: 'A', type: 'mcq', marks: 1, bloom: 'Remembering', ksa: 'K',
+    text: "A cross between Red (RR) × White (rr) yields exclusively Pink (Rr) offspring. This defines:",
+    options: [
+      { letter: 'A', text: 'Complete dominance' },
+      { letter: 'B', text: 'Incomplete dominance' },
+      { letter: 'C', text: 'Codominance' },
+      { letter: 'D', text: 'Epistasis' }
+    ],
+    correct: 'B',
+    explanation: "Incomplete Dominance produces a blended phenotype (pink) when neither allele is fully dominant.",
+    keywords: []
+  },
+  {
+    id: 5, section: 'A', type: 'mcq', marks: 1, bloom: 'Applying', ksa: 'S',
+    text: "Human ABO blood typing uses alleles Iᴬ, Iᴮ, and i. The Type AB group represents:",
+    options: [
+      { letter: 'A', text: 'Complete dominance of Iᴬ over Iᴮ' },
+      { letter: 'B', text: 'Recessive inheritance of both alleles' },
+      { letter: 'C', text: 'Codominance of Iᴬ and Iᴮ' },
+      { letter: 'D', text: 'Incomplete dominance producing a blended antigen' }
+    ],
+    correct: 'C',
+    explanation: "ABO Type AB is codominance — both Iᴬ and Iᴮ are fully expressed on the cell surface.",
+    keywords: []
+  },
+
+  // ============ SECTION B — GAP-FILL ============
+  {
+    id: 6, section: 'B', type: 'gapfill', marks: 1, bloom: 'Remembering', ksa: 'K',
+    text: "Complete the academic passage below. Write exactly ONE word in the blank.",
+    passageContext: 'gapfill',
+    correct: 'cells',
+    acceptable: ['cells','cell'],
+    explanation: "Trillions of cells contain a nucleus — the basic structural unit of life.",
+    blankHint: "Trillions of complex _____ contain a nucleus..."
+  },
+  {
+    id: 7, section: 'B', type: 'gapfill', marks: 1, bloom: 'Remembering', ksa: 'K',
+    text: "Continue the passage. Write exactly ONE word.",
+    passageContext: 'gapfill',
+    correct: 'chromosomes',
+    acceptable: ['chromosomes','chromosome'],
+    explanation: "Long chains of structured DNA are called chromosomes, housed in the nucleus.",
+    blankHint: "...long chains of structured DNA called _____"
+  },
+  {
+    id: 8, section: 'B', type: 'gapfill', marks: 1, bloom: 'Remembering', ksa: 'K',
+    text: "Continue the passage. Write exactly ONE word.",
+    passageContext: 'gapfill',
+    correct: 'genes',
+    acceptable: ['genes','gene'],
+    explanation: "Hundreds to thousands of genes lie along chromosomes, each encoding one trait.",
+    blankHint: "...hundreds to thousands of _____, each encoding one trait."
+  },
+  {
+    id: 9, section: 'B', type: 'gapfill', marks: 1, bloom: 'Remembering', ksa: 'K',
+    text: "Continue the passage. Write exactly ONE word.",
+    passageContext: 'gapfill',
+    correct: 'alleles',
+    acceptable: ['alleles','allele'],
+    explanation: "Alternative forms of a gene are called alleles; they segregate during meiosis.",
+    blankHint: "Alternative forms of a gene are called _____"
+  },
+  {
+    id: 10, section: 'B', type: 'gapfill', marks: 1, bloom: 'Understanding', ksa: 'K',
+    text: "Continue the passage. Write exactly ONE word.",
+    passageContext: 'gapfill',
+    correct: 'sexual',
+    acceptable: ['sexual','sexual reproduction'],
+    explanation: "Sexual reproduction introduces genetic diversity — offspring are similar but non-identical.",
+    blankHint: "...through _____ reproduction, the offspring are similar but non-identical."
+  },
+
+  // ============ SECTION C — DATA ANALYSIS ============
+  {
+    id: 11, section: 'C', type: 'punnettXY', marks: 2, bloom: 'Applying', ksa: 'S',
+    text: "Deduce the exact genotypes that must occupy [Box X] and [Box Y] in the Punnett square below.",
+    correct: { x: 'IᴬIᴮ', y: 'ii' },
+    acceptable: {
+      x: ['IAIB','IᴬIᴮ','IᴮIᴬ','IBIA','iᴬiᴮ','I^A I^B','IAB','AB'],
+      y: ['ii','i i','I^0 I^0']
+    },
+    explanation: "Box X: Iᴬ (col) + Iᴮ (row) = IᴬIᴮ. Box Y: i (col) + i (row) = ii.",
+    keywords: []
+  },
+  {
+    id: 12, section: 'C', type: 'codominance', marks: 2, bloom: 'Analysing', ksa: 'S',
+    text: "Identify which offspring box demonstrates codominance, and justify your selection.",
+    correct: { selection: 'X', acceptableSelections: ['x','Box X','IᴬIᴮ','IAIB','box x'] },
+    explanation: "Box X (IᴬIᴮ) — both Iᴬ and Iᴮ alleles are fully and simultaneously expressed.",
+    keywords: ['codominance','both','expressed','simultaneous','neither','masked','dominant','equal','Iᴬ','Iᴮ','IA','IB','surface','antigen','fully']
+  },
+  {
+    id: 13, section: 'C', type: 'probability', marks: 2, bloom: 'Applying', ksa: 'K+S',
+    text: "Calculate the probability (%) of an offspring expressing Type O blood from this cross.",
+    correct: { percent: '25' },
+    acceptablePercent: ['25','25%','25.0','1/4','one quarter','one-fourth','0.25'],
+    explanation: "Only the ii genotype (Box Y) produces Type O. 1 out of 4 boxes = 25%.",
+    keywords: ['ii','box y','1/4','one','four','25','recessive','type o','homozygous']
+  },
+
+  // ============ SECTION D — CRITICAL THINKING ============
+  {
+    id: 14, section: 'D', type: 'essay', marks: 2, bloom: 'Evaluating', ksa: 'A',
+    text: "Refer to Figure 1 (The Master Equation). Evaluate how seasonal changes can alter a butterfly's wing pattern without modifying its underlying DNA sequence.",
+    figure: 'masterEq',
+    explanation: "Environment acts as a physical trigger altering gene expression without changing DNA. Seasonal factors (temperature, photoperiod) influence enzymatic pathways during pupal development, causing different pigments to be deposited. The genotype remains identical — only phenotypic output changes.",
+    keywords: ['environment','gene expression','dna','temperature','photoperiod','pigment','thermoregulation','genotype','phenotype','enzyme','seasonal','pupal','development','trigger','activate','pathway','darker','expression','physical','alter','modulate','without changing','external','factor','adaptation','epigenetic']
+  },
+  {
+    id: 15, section: 'D', type: 'essay', marks: 2, bloom: 'Synthesising', ksa: 'A',
+    text: "Contrast polygenic inheritance (e.g., human skin pigmentation) with Mendelian complete dominance. Why does polygenic inheritance produce a continuous phenotypic spectrum rather than discrete categories?",
+    explanation: "Mendelian dominance is binary: one allele completely masks another, producing discrete categories. Polygenic inheritance involves multiple genes (e.g., AABBCC for skin colour) each contributing additively. More dominant alleles = stronger expression along a continuous spectrum. Combined with environmental influence, this creates a gradient of phenotypes.",
+    keywords: ['polygenic','mendelian','dominance','additive','multiple genes','spectrum','continuous','gradient','discrete','binary','aabbcc','skin','pigmentation','cumulative','stacking','alleles','contribute','combination','spectrum','gradations','environmental','influence','mask','complete','spectrum']
+  }
+];
+
+const SECTION_INFO = {
+  A: { title: 'Section A — Multiple-Choice Questions', subtitle: 'Select the most appropriate option. Cambridge FCE-style · Bloom\'s: Remember → Understand', marksTotal: 5 },
+  B: { title: 'Section B — Contextual Gap-Fill', subtitle: 'Write exactly ONE word in the blank. Cambridge PET-style · Bloom\'s: Remember → Understand', marksTotal: 5 },
+  C: { title: 'Section C — Data Analysis & Punnett Square', subtitle: 'Analyse the clinical scenario and genetic matrix. Bloom\'s: Apply → Analyse', marksTotal: 6 },
+  D: { title: 'Section D — Critical Thinking & Evaluation', subtitle: 'Synthesise scientific knowledge in structured responses. Bloom\'s: Evaluate → Synthesise', marksTotal: 4 }
+};
+
+const GAPFILL_PASSAGE = "The physical build of an organism is governed by an underlying hierarchy. Within the human body, trillions of complex <b6> contain a nucleus that houses long chains of structured DNA called <b7>. Along these structures lie hundreds to thousands of <b8>, each a specific section of DNA encoding one trait. Alternative forms of a gene are called <b9>; during meiosis, they segregate so each gamete carries only one. When two parents contribute genetic material through <b10> reproduction, the offspring are similar but non-identical — introducing genetic diversity.";
+
+// ----- STATE -----
+const state = {
+  student: { name:'', roll:'', date:'', class:'' },
+  answers: {},        // {qid: answer}
+  currentIdx: 0,
+  violations: [],
+  startTime: null,
+  endTime: null,
+  submitted: false,
+  cheated: false,
+  results: null
+};
+
+const EXAM_DURATION = 20 * 60; // 20 minutes in seconds
+let timerInterval = null;
+let timeLeft = EXAM_DURATION;
+
+// ====================== NAVIGATION ======================
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function goToInstructions(){
+  const name = document.getElementById('studentName').value.trim();
+  const roll = document.getElementById('studentRoll').value.trim();
+  const date = document.getElementById('studentDate').value;
+  if(!name || !roll || !date){
+    alert('Please fill in your Name, Roll Number, and Date to proceed.');
+    return;
+  }
+  state.student.name = name;
+  state.student.roll = roll;
+  state.student.date = date;
+  state.student.class = document.getElementById('studentClass').value.trim() || 'Not specified';
+  showScreen('instructions');
+}
+
+function goBackToCover(){ showScreen('cover'); }
+
+function toggleStartBtn(){
+  const checked = document.getElementById('confirmCheck').checked;
+  document.getElementById('startExamBtn').disabled = !checked;
+}
+
+function startExam(){
+  state.startTime = new Date();
+  showScreen('exam');
+  setupAntiCheat();
+  requestFullscreen();
+  startTimer();
+  renderQuestion();
+}
+
+// ====================== TIMER ======================
+function startTimer(){
+  timeLeft = EXAM_DURATION;
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    if(timeLeft <= 0){
+      timeLeft = 0;
+      clearInterval(timerInterval);
+      autoSubmit('Time expired');
+    }
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft/60);
+  const s = timeLeft%60;
+  document.getElementById('timerDisplay').textContent =
+    String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+
+  const pct = (timeLeft/EXAM_DURATION)*100;
+  const fill = document.getElementById('progressFill');
+  fill.style.width = (100-pct)+'%';
+
+  const timerBox = document.getElementById('timerBox');
+  fill.classList.remove('warning','danger');
+  timerBox.classList.remove('warning','danger');
+  if(timeLeft <= 60){
+    fill.classList.add('danger');
+    timerBox.classList.add('danger');
+  } else if(timeLeft <= 180){
+    fill.classList.add('warning');
+    timerBox.classList.add('warning');
+  }
+}
+
+// ====================== ANTI-CHEAT ======================
+function setupAntiCheat(){
+  // Disable right-click
+  document.addEventListener('contextmenu', e=>{
+    e.preventDefault();
+    logViolation('Right-click attempt blocked');
+    return false;
+  });
+
+  // Block copy/cut/paste
+  ['copy','cut','paste'].forEach(ev=>{
+    document.addEventListener(ev, e=>{
+      e.preventDefault();
+      logViolation(ev.charAt(0).toUpperCase()+ev.slice(1)+' attempt blocked');
+      return false;
+    });
+  });
+
+  // Block dev-tools and shortcut keys
+  document.addEventListener('keydown', e=>{
+    const k = e.key.toLowerCase();
+    if(e.key === 'F12' ||
+       (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(k)) ||
+       (e.ctrlKey && ['u','p','s'].includes(k)) ||
+       (e.ctrlKey && ['c','v','x','a'].includes(k))){
+      e.preventDefault();
+      logViolation('Blocked keyboard shortcut: '+(e.ctrlKey?'Ctrl+':'')+e.key);
+      return false;
+    }
+  });
+
+  // Tab switch / window blur
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden && !state.submitted){
+      logViolation('Tab/window switch detected (visibility hidden)');
+    }
+  });
+  window.addEventListener('blur', ()=>{
+    if(!state.submitted){
+      logViolation('Exam window lost focus');
+    }
+  });
+
+  // Mouse leaves window
+  document.addEventListener('mouseleave', e=>{
+    if(e.clientY <= 0 && !state.submitted){
+      logViolation('Mouse left exam window');
+    }
+  });
+
+  // Fullscreen exit detection
+  document.addEventListener('fullscreenchange', ()=>{
+    if(!document.fullscreenElement && !state.submitted){
+      logViolation('Exited fullscreen mode');
+    }
+  });
+  document.addEventListener('webkitfullscreenchange', ()=>{
+    if(!document.webkitFullscreenElement && !state.submitted){
+      logViolation('Exited fullscreen mode');
+    }
+  });
+
+  // Block beforeunload
+  window.addEventListener('beforeunload', e=>{
+    if(!state.submitted){
+      e.preventDefault();
+      e.returnValue = 'Are you sure you want to leave? Your exam progress may be lost.';
+      return e.returnValue;
+    }
+  });
+}
+
+function requestFullscreen(){
+  const el = document.documentElement;
+  if(el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+  else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+function logViolation(reason){
+  if(state.submitted) return;
+  const timestamp = new Date();
+  const elapsed = Math.floor((timestamp - state.startTime)/1000);
+  state.violations.push({ reason, timestamp, elapsed });
+  state.cheated = true;
+
+  const count = state.violations.length;
+  document.getElementById('violationCount').textContent = count;
+  const pill = document.getElementById('violationPill');
+  if(count >= 2) pill.classList.add('danger');
+
+  // Show modal
+  document.getElementById('cheatModalMessage').textContent =
+    reason + '. This action has been logged and timestamped.';
+  document.getElementById('cheatModalCount').textContent =
+    'Violations: ' + count + ' of 3';
+  document.getElementById('cheatModal').classList.add('show');
+
+  if(count >= 3){
+    setTimeout(()=>{
+      closeCheatModal();
+      autoSubmit('3 integrity violations exceeded');
+    }, 800);
+  }
+}
+
+function closeCheatModal(){
+  document.getElementById('cheatModal').classList.remove('show');
+  // Re-request fullscreen
+  if(!document.fullscreenElement && !document.webkitFullscreenElement){
+    requestFullscreen();
+  }
+}
+
+// ====================== QUESTION RENDERING ======================
+function renderQuestion(){
+  const q = QUESTIONS[state.currentIdx];
+  const card = document.getElementById('questionCard');
+
+  let html = '';
+
+  // Section banner if first question of a section
+  const prevQ = state.currentIdx > 0 ? QUESTIONS[state.currentIdx-1] : null;
+  if(!prevQ || prevQ.section !== q.section){
+    const info = SECTION_INFO[q.section];
+    html += '<div class="section-banner"><h2>'+info.title+'</h2><p>'+info.subtitle+'</p></div>';
+  }
+
+  // Question meta
+  html += '<div class="q-meta">';
+  html += '<div class="q-num">Question '+q.id+' of 15</div>';
+  html += '<div class="q-tags">';
+  html += '<span class="q-tag bloom">'+q.bloom+'</span>';
+  html += '<span class="q-tag ksa">'+q.ksa+'</span>';
+  html += '<span class="q-tag marks">'+q.marks+' mark'+(q.marks>1?'s':'')+'</span>';
+  html += '</div></div>';
+
+  // Question text
+  html += '<div class="q-text">'+q.text+'</div>';
+
+  // Render by type
+  if(q.type === 'mcq'){
+    html += '<div class="mcq-options">';
+    q.options.forEach(opt=>{
+      const sel = state.answers[q.id] === opt.letter ? 'selected' : '';
+      html += '<label class="mcq-option '+sel+'" data-letter="'+opt.letter+'">';
+      html += '<input type="radio" name="q'+q.id+'" value="'+opt.letter+'" '+(sel?'checked':'')+' onchange="selectMCQ('+q.id+',\''+opt.letter+'\')">';
+      html += '<div class="mcq-letter">'+opt.letter+'</div>';
+      html += '<div class="mcq-text">'+opt.text+'</div>';
+      html += '</label>';
+    });
+    html += '</div>';
+  }
+  else if(q.type === 'gapfill'){
+    // Show passage with current blank as input
+    html += '<div class="q-passage">'+renderPassage(q.id)+'</div>';
+    html += '<div class="input-group" style="margin-top:14px">';
+    html += '<label>Blank #'+q.id+' — Your Answer (one word):</label>';
+    html += '<input type="text" class="gapfill-input" id="gapfillInput" value="'+(state.answers[q.id]||'')+'" placeholder="Type one word..." oninput="updateGapfill('+q.id+',this.value)" autocomplete="off">';
+    html += '</div>';
+    setTimeout(()=>{const inp=document.getElementById('gapfillInput'); if(inp) inp.focus();}, 100);
+  }
+  else if(q.type === 'punnettXY'){
+    html += '<div class="punnett-wrap">';
+    html += '<div class="punnett-scenario"><strong>🔬 Clinical Scenario:</strong> A clinical researcher crosses Parent 1 (heterozygous Type A, genotype Iᴬi) with Parent 2 (heterozygous Type B, genotype Iᴮi). The alleles involved are Iᴬ, Iᴮ, and i. Two nodes (Box X and Box Y) are obscured.</div>';
+    html += '<div style="text-align:center;font-size:13px;color:var(--text-muted);font-style:italic;margin-bottom:8px">Table 1. Punnett Square — Blood Group Cross (Iᴬi × Iᴮi)</div>';
+    html += '<div class="punnett-table">';
+    html += '<div class="punnett-cell header">Gametes</div>';
+    html += '<div class="punnett-cell gamete">Iᴬ</div>';
+    html += '<div class="punnett-cell gamete">i</div>';
+    html += '<div class="punnett-cell gamete">Iᴮ</div>';
+    html += '<div class="punnett-cell empty-x"><span class="box-label">Box X</span><input type="text" id="punnettX" value="'+(state.answers[q.id]?.x||'')+'" placeholder="genotype" oninput="updatePunnettXY('+q.id+')" autocomplete="off"></div>';
+    html += '<div class="punnett-cell">Iᴮi<br><small>(Type B)</small></div>';
+    html += '<div class="punnett-cell gamete">i</div>';
+    html += '<div class="punnett-cell">Iᴬi<br><small>(Type A)</small></div>';
+    html += '<div class="punnett-cell empty-x"><span class="box-label">Box Y</span><input type="text" id="punnettY" value="'+(state.answers[q.id]?.y||'')+'" placeholder="genotype" oninput="updatePunnettXY('+q.id+')" autocomplete="off"></div>';
+    html += '</div>';
+    html += '</div>';
+  }
+  else if(q.type === 'codominance'){
+    html += '<div class="punnett-wrap">';
+    html += '<div class="punnett-scenario"><strong>🔬 Reference:</strong> Use the completed Punnett square from Question 11. Recall: Box X = IᴬIᴮ, top-right = Iᴮi, bottom-left = Iᴬi, Box Y = ii.</div>';
+    html += '<div class="punnett-table" style="max-width:380px;font-size:14px">';
+    html += '<div class="punnett-cell header">Box</div><div class="punnett-cell header">Genotype</div><div class="punnett-cell header">Phenotype</div>';
+    html += '<div class="punnett-cell gamete">X</div><div class="punnett-cell">IᴬIᴮ</div><div class="punnett-cell">Type AB</div>';
+    html += '<div class="punnett-cell gamete">TR</div><div class="punnett-cell">Iᴮi</div><div class="punnett-cell">Type B</div>';
+    html += '<div class="punnett-cell gamete">BL</div><div class="punnett-cell">Iᴬi</div><div class="punnett-cell">Type A</div>';
+    html += '<div class="punnett-cell gamete">Y</div><div class="punnett-cell">ii</div><div class="punnett-cell">Type O</div>';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="input-row">';
+    html += '<div class="input-group"><label>Which box shows codominance? (X / TR / BL / Y)</label><input type="text" id="codomSel" value="'+(state.answers[q.id]?.selection||'')+'" placeholder="e.g., X" oninput="updateCodominance('+q.id+')" autocomplete="off"></div>';
+    html += '</div>';
+    html += '<div class="input-group"><label>Justification (explain why)</label><textarea id="codomJust" placeholder="Your scientific reasoning..." oninput="updateCodominance('+q.id+')">'+(state.answers[q.id]?.justification||'')+'</textarea></div>';
+  }
+  else if(q.type === 'probability'){
+    html += '<div class="punnett-wrap">';
+    html += '<div class="punnett-scenario"><strong>🔬 Reference:</strong> The cross Iᴬi × Iᴮi yields 4 possible genotypes: IᴬIᴮ (Type AB), Iᴮi (Type B), Iᴬi (Type A), and ii (Type O). Calculate the probability of Type O.</div>';
+    html += '</div>';
+    html += '<div class="input-group"><label>Calculation (show your reasoning)</label><textarea id="probCalc" placeholder="e.g., Only ii produces Type O. Out of 4 boxes, 1 is ii..." oninput="updateProbability('+q.id+')">'+(state.answers[q.id]?.calc||'')+'</textarea></div>';
+    html += '<div class="input-group"><label>Final Answer (%)</label><input type="text" id="probPct" value="'+(state.answers[q.id]?.percent||'')+'" placeholder="e.g., 25%" oninput="updateProbability('+q.id+')" autocomplete="off" style="max-width:200px"></div>';
+  }
+  else if(q.type === 'essay'){
+    if(q.figure === 'masterEq'){
+      html += '<div class="figure-box">';
+      html += '<div class="figure-caption">Figure 1 · The Master Equation</div>';
+      html += '<div class="master-eq">';
+      html += '<span class="term">Genes</span><span class="op">+</span>';
+      html += '<span class="term">Environment</span><span class="op">=</span>';
+      html += '<span class="result">Phenotype</span>';
+      html += '</div>';
+      html += '<div class="master-eq-quote">"The code proposes; the environment disposes."</div>';
+      html += '</div>';
+    }
+    html += '<div class="input-group"><label>Your Structured Response:</label><textarea id="essayAns" placeholder="Write your analytical response..." oninput="updateEssay('+q.id+')" style="min-height:180px">'+(state.answers[q.id]||'')+'</textarea></div>';
+    html += '<div style="font-size:12px;color:var(--text-muted);text-align:right">Word count: <span id="wordCount">'+getWordCount(state.answers[q.id])+'</span></div>';
+  }
+
+  card.innerHTML = html;
+
+  // Update footer
+  document.getElementById('currentQNum').textContent = q.id;
+  updateAnsweredStatus();
+  updateNextButton();
+
+  // Auto-focus the first input on the question for faster answering
+  setTimeout(()=>{
+    const firstInput = card.querySelector('input[type="text"], textarea');
+    if(firstInput && !firstInput.value) firstInput.focus();
+  }, 120);
+
+  // Last question: change button text
+  if(state.currentIdx === QUESTIONS.length - 1){
+    document.getElementById('nextBtn').innerHTML = 'Submit Exam ✓';
+  } else {
+    document.getElementById('nextBtn').innerHTML = 'Next →';
+  }
+}
+
+function renderPassage(currentQid){
+  let passage = GAPFILL_PASSAGE;
+  for(let i=6; i<=10; i++){
+    let cls = 'blank';
+    let content = '_____';
+    if(i === currentQid){
+      cls += ' current';
+      content = '<strong>Q'+i+' ←</strong>';
+    } else if(state.answers[i]){
+      cls += ' filled';
+      content = state.answers[i];
+    } else if(i < currentQid){
+      content = '<em>(skipped)</em>';
+    }
+    passage = passage.replace('<b'+i+'>', '<span class="'+cls+'">'+content+'</span>');
+  }
+  return passage;
+}
+
+// ===== Answer updaters =====
+function selectMCQ(qid, letter){
+  state.answers[qid] = letter;
+  document.querySelectorAll('.mcq-option').forEach(el=>el.classList.remove('selected'));
+  document.querySelector('.mcq-option[data-letter="'+letter+'"]').classList.add('selected');
+  updateAnsweredStatus();
+  updateNextButton();
+}
+
+function updateGapfill(qid, val){
+  state.answers[qid] = val.trim();
+  updateAnsweredStatus();
+  updateNextButton();
+  // Re-render passage to show filled blank
+  const passageEl = document.querySelector('.q-passage');
+  if(passageEl) passageEl.innerHTML = renderPassage(qid);
+}
+
+function updatePunnettXY(qid){
+  const x = document.getElementById('punnettX').value.trim();
+  const y = document.getElementById('punnettY').value.trim();
+  state.answers[qid] = { x, y };
+  updateAnsweredStatus();
+  updateNextButton();
+}
+
+function updateCodominance(qid){
+  const sel = document.getElementById('codomSel').value.trim();
+  const just = document.getElementById('codomJust').value.trim();
+  state.answers[qid] = { selection: sel, justification: just };
+  updateAnsweredStatus();
+  updateNextButton();
+}
+
+function updateProbability(qid){
+  const calc = document.getElementById('probCalc').value.trim();
+  const pct = document.getElementById('probPct').value.trim();
+  state.answers[qid] = { calc, percent: pct };
+  updateAnsweredStatus();
+  updateNextButton();
+}
+
+function updateEssay(qid){
+  const val = document.getElementById('essayAns').value.trim();
+  state.answers[qid] = val;
+  const wc = document.getElementById('wordCount');
+  if(wc) wc.textContent = getWordCount(val);
+  updateAnsweredStatus();
+  updateNextButton();
+}
+
+function getWordCount(text){
+  if(!text) return 0;
+  return text.split(/\s+/).filter(w=>w.length>0).length;
+}
+
+function isQuestionAnswered(qid){
+  const q = QUESTIONS.find(x=>x.id===qid);
+  const a = state.answers[qid];
+  if(!a) return false;
+  if(q.type === 'mcq') return !!a;
+  if(q.type === 'gapfill') return a.length > 0;
+  if(q.type === 'punnettXY') return a.x && a.x.length>0 && a.y && a.y.length>0;
+  if(q.type === 'codominance') return a.selection && a.selection.length>0;
+  if(q.type === 'probability') return a.percent && a.percent.length>0;
+  if(q.type === 'essay') return a.length >= 10;
+  return false;
+}
+
+function updateAnsweredStatus(){
+  const q = QUESTIONS[state.currentIdx];
+  const answered = isQuestionAnswered(q.id);
+  document.getElementById('answeredStatus').textContent = answered ? 'Yes' : 'No';
+  document.getElementById('answeredDot').classList.toggle('yes', answered);
+}
+
+function updateNextButton(){
+  const q = QUESTIONS[state.currentIdx];
+  document.getElementById('nextBtn').disabled = !isQuestionAnswered(q.id);
+}
+
+function nextQuestion(){
+  const q = QUESTIONS[state.currentIdx];
+  if(!isQuestionAnswered(q.id)){
+    alert('Please answer this question before proceeding. You cannot return to previous questions.');
+    return;
+  }
+  if(state.currentIdx === QUESTIONS.length - 1){
+    submitExam('Student submitted');
+  } else {
+    state.currentIdx++;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+// ====================== SUBMIT / AUTO-SUBMIT ======================
+function autoSubmit(reason){
+  if(state.submitted) return;
+  state.cheated = true;
+  submitExam(reason);
+}
+
+function submitExam(reason){
+  if(state.submitted) return;
+  state.submitted = true;
+  state.endTime = new Date();
+  clearInterval(timerInterval);
+
+  if(document.fullscreenElement && document.exitFullscreen){
+    document.exitFullscreen().catch(()=>{});
+  }
+
+  // Grade the exam
+  state.results = gradeExam();
+
+  // Render submission screen
+  renderSubmission(reason);
+  showScreen('submission');
+}
+
+// ====================== GRADING LOGIC ======================
+function gradeExam(){
+  const results = {
+    questions: [],
+    sectionScores: { A:{scored:0,total:5}, B:{scored:0,total:5}, C:{scored:0,total:6}, D:{scored:0,total:4} },
+    totalScored: 0,
+    totalMarks: 20,
+    correctCount: 0,
+    partialCount: 0,
+    incorrectCount: 0,
+    ksaScores: { K:{scored:0,total:0}, S:{scored:0,total:0}, A:{scored:0,total:0} },
+    bloomScores: {}
+  };
+
+  QUESTIONS.forEach(q=>{
+    const result = gradeQuestion(q);
+    results.questions.push(result);
+    results.sectionScores[q.section].scored += result.marksAwarded;
+    results.totalScored += result.marksAwarded;
+
+    if(result.marksAwarded === q.marks) results.correctCount++;
+    else if(result.marksAwarded > 0) results.partialCount++;
+    else results.incorrectCount++;
+
+    // KSA
+    if(q.ksa === 'K+S'){
+      results.ksaScores.K.total += 1;
+      results.ksaScores.S.total += 1;
+      results.ksaScores.K.scored += result.marksAwarded * 0.5;
+      results.ksaScores.S.scored += result.marksAwarded * 0.5;
+    } else {
+      results.ksaScores[q.ksa].total += q.marks;
+      results.ksaScores[q.ksa].scored += result.marksAwarded;
+    }
+
+    // Bloom
+    if(!results.bloomScores[q.bloom]) results.bloomScores[q.bloom] = {scored:0,total:0};
+    results.bloomScores[q.bloom].scored += result.marksAwarded;
+    results.bloomScores[q.bloom].total += q.marks;
+  });
+
+  return results;
+}
+
+function gradeQuestion(q){
+  const ans = state.answers[q.id];
+  const result = {
+    id: q.id,
+    section: q.section,
+    type: q.type,
+    marks: q.marks,
+    marksAwarded: 0,
+    studentAnswer: '',
+    correctAnswer: '',
+    isCorrect: false,
+    isPartial: false,
+    strengths: [],
+    weaknesses: [],
+    improvements: []
+  };
+
+  if(q.type === 'mcq'){
+    result.studentAnswer = ans ? ('Option '+ans) : 'No answer';
+    result.correctAnswer = 'Option '+q.correct;
+    if(ans === q.correct){
+      result.marksAwarded = 1;
+      result.isCorrect = true;
+      result.strengths.push('Correctly identified the key concept: '+q.explanation.split(':')[0]+'.');
+      result.strengths.push('Strong recall of '+q.bloom.toLowerCase()+'-level knowledge on this topic.');
+    } else {
+      result.weaknesses.push('Selected option '+(ans||'blank')+' instead of '+q.correct+'.');
+      result.weaknesses.push('Misconception: '+q.explanation);
+      result.improvements.push('Review Mendel\'s laws and the distinction between segregation, dominance, and independent assortment.');
+      result.improvements.push('Practise 5+ MCQs on '+q.bloom.toLowerCase()+'-level genetics concepts weekly.');
+    }
+  }
+  else if(q.type === 'gapfill'){
+    const norm = (s)=>(s||'').toLowerCase().trim().replace(/[^a-z]/g,'');
+    result.studentAnswer = ans || 'No answer';
+    result.correctAnswer = q.correct;
+    const studentNorm = norm(ans);
+    const isCorrect = q.acceptable.some(a=>norm(a)===studentNorm);
+    if(isCorrect){
+      result.marksAwarded = 1;
+      result.isCorrect = true;
+      result.strengths.push('Accurately recalled the biological term: "'+q.correct+'".');
+      result.strengths.push('Demonstrates understanding of the cellular/genetic hierarchy.');
+    } else if(studentNorm.length > 0){
+      // Check for close spelling (1 letter off)
+      const closeMatch = q.acceptable.some(a=>{
+        const an = norm(a);
+        if(Math.abs(an.length - studentNorm.length) > 1) return false;
+        let diff = 0;
+        const len = Math.max(an.length, studentNorm.length);
+        for(let i=0;i<len;i++){
+          if(an[i] !== studentNorm[i]) diff++;
+        }
+        return diff <= 1;
+      });
+      if(closeMatch){
+        result.marksAwarded = 1;
+        result.isCorrect = true;
+        result.strengths.push('Correct term identified (minor spelling variation accepted).');
+      } else {
+        result.weaknesses.push('Typed "'+ans+'" instead of "'+q.correct+'".');
+        result.weaknesses.push('Gap in vocabulary recall for biological hierarchy terms.');
+        result.improvements.push('Memorise the hierarchy: cells → chromosomes → genes → alleles.');
+        result.improvements.push('Create flashcards for Module 2 key terms and review daily.');
+      }
+    } else {
+      result.weaknesses.push('Left blank — no answer submitted.');
+      result.improvements.push('Attempt every question; partial reasoning may earn credit.');
+    }
+  }
+  else if(q.type === 'punnettXY'){
+    const x = (ans?.x||'').toUpperCase().replace(/\s/g,'');
+    const y = (ans?.y||'').toUpperCase().replace(/\s/g,'');
+    const xCorrect = q.acceptable.x.some(a=>a.toUpperCase().replace(/\s/g,'')===x);
+    const yCorrect = q.acceptable.y.some(a=>a.toUpperCase().replace(/\s/g,'')===y);
+    result.studentAnswer = 'Box X = '+(ans?.x||'blank')+'; Box Y = '+(ans?.y||'blank');
+    result.correctAnswer = 'Box X = IᴬIᴮ; Box Y = ii';
+    let score = 0;
+    if(xCorrect){ score += 1; result.strengths.push('Correctly deduced Box X = IᴬIᴮ (combining Iᴬ from column and Iᴮ from row).'); }
+    if(yCorrect){ score += 1; result.strengths.push('Correctly deduced Box Y = ii (combining i from column and i from row).'); }
+    if(!xCorrect){
+      result.weaknesses.push('Box X incorrect. You entered: '+(ans?.x||'blank')+'.');
+      result.improvements.push('Remember: each box combines the column gamete with the row gamete. Box X = Iᴬ (col) × Iᴮ (row) = IᴬIᴮ.');
+    }
+    if(!yCorrect){
+      result.weaknesses.push('Box Y incorrect. You entered: '+(ans?.y||'blank')+'.');
+      result.improvements.push('Box Y = i (col) × i (row) = ii. This is the only homozygous-recessive genotype.');
+    }
+    if(score === 1) result.isPartial = true;
+    if(score === 2) result.isCorrect = true;
+    result.marksAwarded = score;
+  }
+  else if(q.type === 'codominance'){
+    const sel = (ans?.selection||'').toLowerCase().trim();
+    const just = (ans?.justification||'').toLowerCase();
+    const selCorrect = q.correct.acceptableSelections.some(a=>a.toLowerCase()===sel);
+    result.studentAnswer = 'Selection: '+(ans?.selection||'blank')+'; Justification: '+(ans?.justification||'blank');
+    result.correctAnswer = 'Box X (IᴬIᴮ) — both alleles are fully and simultaneously expressed';
+    let score = 0;
+    if(selCorrect){
+      score += 1;
+      result.strengths.push('Correctly identified Box X as the codominant offspring.');
+    } else {
+      result.weaknesses.push('Selected '+(ans?.selection||'blank')+' instead of Box X.');
+      result.improvements.push('Codominance = BOTH alleles fully expressed. Only IᴬIᴮ shows both antigens simultaneously.');
+    }
+    // Justification: keyword match
+    const matched = q.keywords.filter(k=>just.includes(k));
+    if(matched.length >= 3){
+      score += 1;
+      result.strengths.push('Strong justification citing ' + matched.length + ' key scientific concepts (e.g., "'+matched.slice(0,3).join('", "')+'").');
+    } else if(matched.length >= 1){
+      score += 0.5;
+      result.isPartial = true;
+      result.weaknesses.push('Justification mentions only one key term ("'+matched[0]+'"). Explanation lacks depth.');
+      result.improvements.push('Explain WHY both alleles being expressed equals codominance. Use terms like "simultaneously", "neither masked", "fully expressed".');
+    } else if(just.length > 0){
+      result.weaknesses.push('Justification does not use key codominance terminology.');
+      result.improvements.push('Define codominance: both alleles are fully and simultaneously expressed in the heterozygote.');
+    } else {
+      result.weaknesses.push('No justification provided.');
+      result.improvements.push('Always justify selections with scientific reasoning, not just identification.');
+    }
+    if(score >= 1.5){
+      result.isCorrect = true;
+      result.marksAwarded = 2;
+    } else if(score >= 0.5){
+      result.isPartial = true;
+      result.marksAwarded = 1;
+    } else {
+      result.marksAwarded = 0;
+    }
+  }
+  else if(q.type === 'probability'){
+    const pct = (ans?.percent||'').toLowerCase().replace(/\s/g,'');
+    const calc = (ans?.calc||'').toLowerCase();
+    const pctCorrect = q.acceptablePercent.some(a=>a.toLowerCase().replace(/\s/g,'')===pct);
+    result.studentAnswer = 'Final %: '+(ans?.percent||'blank')+'; Calculation: '+(ans?.calc||'blank');
+    result.correctAnswer = '25% (1 out of 4 boxes is ii → Type O)';
+    let score = 0;
+    if(pctCorrect){
+      score += 1;
+      result.strengths.push('Correctly calculated 25% probability for Type O offspring.');
+    } else {
+      result.weaknesses.push('Final answer '+(ans?.percent||'blank')+' is incorrect.');
+      result.improvements.push('Count ii boxes: 1 out of 4 = 25%. Always reduce fractions to percentages.');
+    }
+    const matched = q.keywords.filter(k=>calc.includes(k));
+    if(matched.length >= 2){
+      score += 1;
+      result.strengths.push('Sound mathematical reasoning citing ' + matched.length + ' relevant terms (e.g., "'+matched.slice(0,2).join('", "')+'").');
+    } else if(matched.length >= 1){
+      score += 0.5;
+      result.isPartial = true;
+      result.weaknesses.push('Calculation mentions "'+matched[0]+'" but lacks full mathematical reasoning.');
+      result.improvements.push('Show step-by-step: identify ii box → count total boxes → divide → convert to %.');
+    } else if(calc.length > 0){
+      result.weaknesses.push('Calculation lacks key genetic-mathematical terminology.');
+      result.improvements.push('Reference the specific genotype (ii), the count (1/4), and the percentage conversion (25%).');
+    }
+    if(score >= 1.5){
+      result.isCorrect = true;
+      result.marksAwarded = 2;
+    } else if(score >= 0.5){
+      result.isPartial = true;
+      result.marksAwarded = 1;
+    } else {
+      result.marksAwarded = 0;
+    }
+  }
+  else if(q.type === 'essay'){
+    const ans2 = (ans||'').toLowerCase();
+    const wc = getWordCount(ans);
+    result.studentAnswer = (ans && ans.length > 100) ? (ans.substring(0,150)+'...') : (ans || 'No answer');
+    result.correctAnswer = q.explanation;
+    const matched = q.keywords.filter(k=>ans2.includes(k.toLowerCase()));
+
+    if(wc === 0){
+      result.weaknesses.push('No response submitted.');
+      result.improvements.push('Always attempt essay questions — partial answers can earn credit through demonstrated reasoning.');
+      result.marksAwarded = 0;
+    } else if(matched.length >= 5 && wc >= 40){
+      result.marksAwarded = 2;
+      result.isCorrect = true;
+      result.strengths.push('Comprehensive response integrating ' + matched.length + ' scientific concepts (e.g., "'+matched.slice(0,4).join('", "')+'").');
+      result.strengths.push('Demonstrates '+q.bloom.toLowerCase()+'-level mastery through structured analytical writing ('+wc+' words).');
+    } else if(matched.length >= 2){
+      result.marksAwarded = 1;
+      result.isPartial = true;
+      result.strengths.push('Identified ' + matched.length + ' relevant concepts (e.g., "'+matched.slice(0,2).join('", "')+'").');
+      result.weaknesses.push('Response is incomplete ('+wc+' words, ' + matched.length + ' key terms).');
+      result.improvements.push('Expand to 80+ words covering: definition, mechanism, example, and conclusion.');
+      result.improvements.push('Add more keywords from the concept: '+q.keywords.slice(0,5).join(', ')+'.');
+    } else if(matched.length >= 1){
+      result.marksAwarded = 1;
+      result.isPartial = true;
+      result.weaknesses.push('Response mentions only "'+matched[0]+'" — lacks scientific depth.');
+      result.improvements.push('Structure your essay: (1) Define concept, (2) Explain mechanism, (3) Provide example, (4) Conclude with significance.');
+    } else {
+      result.marksAwarded = 0;
+      result.weaknesses.push('Response does not use key scientific terminology ('+wc+' words, 0 key concepts).');
+      result.improvements.push('Study the exemplar answer carefully and rewrite your response using proper genetic vocabulary.');
+    }
+  }
+
+  return result;
+}
+
+// ====================== SUBMISSION PAGE RENDERING ======================
+function renderSubmission(reason){
+  const r = state.results;
+  document.getElementById('finalScore').textContent = r.totalScored;
+  const pct = (r.totalScored / r.totalMarks) * 100;
+  let grade = 'F', color = 'var(--danger)';
+  if(pct >= 90){ grade = 'A+'; color = 'var(--success)'; }
+  else if(pct >= 80){ grade = 'A'; color = 'var(--success)'; }
+  else if(pct >= 70){ grade = 'B'; color = 'var(--accent)'; }
+  else if(pct >= 60){ grade = 'C'; color = 'var(--accent)'; }
+  else if(pct >= 50){ grade = 'D'; color = 'var(--warning)'; }
+  else { grade = 'F'; color = 'var(--danger)'; }
+  document.getElementById('finalGrade').textContent = 'Grade: '+grade;
+
+  document.getElementById('correctCount').textContent = r.correctCount;
+  document.getElementById('partialCount').textContent = r.partialCount;
+  document.getElementById('incorrectCount').textContent = r.incorrectCount;
+  document.getElementById('violationsCount').textContent = state.violations.length;
+  if(state.violations.length > 0){
+    document.getElementById('violationsBox').classList.add('warn');
+  }
+
+  // Section summary
+  const secSum = document.getElementById('sectionSummary');
+  let html = '<h3>Section Performance</h3>';
+  ['A','B','C','D'].forEach(s=>{
+    const info = SECTION_INFO[s];
+    const sc = r.sectionScores[s];
+    const pct2 = (sc.scored/sc.total)*100;
+    let cls = '';
+    if(pct2 < 50) cls = 'low';
+    else if(pct2 < 75) cls = 'mid';
+    html += '<div class="section-bar">';
+    html += '<div class="name">Section '+s+'</div>';
+    html += '<div class="bar-track"><div class="bar-fill '+cls+'" style="width:'+pct2+'%">'+sc.scored+'/'+sc.total+'</div></div>';
+    html += '<div class="pct">'+Math.round(pct2)+'%</div>';
+    html += '</div>';
+  });
+  secSum.innerHTML = html;
+
+  // Cheat banner
+  if(state.cheated || state.violations.length > 0){
+    const banner = '<div class="cheat-banner">⚠ This submission was flagged for academic integrity review. Reason: '+reason+'. Total violations logged: '+state.violations.length+'.</div>';
+    document.getElementById('cheatBannerContainer').innerHTML = banner;
+    document.getElementById('submissionIcon').textContent = '⚠';
+    document.getElementById('submissionIcon').style.background = 'var(--warning-bg)';
+    document.getElementById('submissionIcon').style.color = 'var(--warning)';
+    document.getElementById('submissionTitle').textContent = 'Exam Submitted (Flagged)';
+  }
+}
+
+// ====================== WORD DOCUMENT GENERATION ======================
+function downloadGradingReport(){
+  const r = state.results;
+  const student = state.student;
+  const durationSec = Math.floor((state.endTime - state.startTime)/1000);
+  const durMin = Math.floor(durationSec/60);
+  const durSec = durationSec % 60;
+  const durationStr = durMin+'m '+durSec+'s';
+  const pct = (r.totalScored / r.totalMarks) * 100;
+  let grade = 'F';
+  if(pct >= 90) grade = 'A+';
+  else if(pct >= 80) grade = 'A';
+  else if(pct >= 70) grade = 'B';
+  else if(pct >= 60) grade = 'C';
+  else if(pct >= 50) grade = 'D';
+
+  const reportDate = new Date().toLocaleDateString('en-GB', { year:'numeric', month:'long', day:'numeric' });
+  const examDate = student.date ? new Date(student.date).toLocaleDateString('en-GB', { year:'numeric', month:'long', day:'numeric' }) : 'Not specified';
+
+  // Build SVG charts
+  const sectionBarSVG = buildSectionBarChart(r);
+  const ksaRadarSVG = buildKSARadarChart(r);
+  const bloomChartSVG = buildBloomChart(r);
+  const punnettSVG = buildPunnettVisualization(state.answers[11]);
+  const hierarchySVG = buildHierarchyDiagram(r);
+  const masterEqSVG = buildMasterEquation();
+
+  // Build question-wise analysis table
+  let qAnalysisRows = '';
+  r.questions.forEach(qr=>{
+    const q = QUESTIONS.find(x=>x.id===qr.id);
+    const status = qr.isCorrect ? '✓ Correct' : (qr.isPartial ? '◐ Partial' : '✗ Incorrect');
+    const statusColor = qr.isCorrect ? '#2d7a3d' : (qr.isPartial ? '#c97c1e' : '#a82828');
+    const studentAns = escapeHtml(String(qr.studentAnswer)).substring(0,200);
+    const correctAns = escapeHtml(String(qr.correctAnswer)).substring(0,200);
+    const strengths = qr.strengths.length > 0 ? qr.strengths.map(s=>escapeHtml(s)).join('<br>• ') : '—';
+    const weaknesses = qr.weaknesses.length > 0 ? qr.weaknesses.map(s=>escapeHtml(s)).join('<br>• ') : '—';
+    const improvements = qr.improvements.length > 0 ? qr.improvements.map(s=>escapeHtml(s)).join('<br>• ') : '—';
+
+    qAnalysisRows += `
+      <tr>
+        <td style="background:#1a3a5c;color:#fff;font-weight:bold;text-align:center;padding:8px;">Q${qr.id}</td>
+        <td style="text-align:center;padding:8px;"><b>Section ${qr.section}</b><br><span style="font-size:10pt;color:#5a5a5a;">${q.bloom} · ${q.ksa}</span></td>
+        <td style="text-align:center;padding:8px;"><span style="background:${statusColor};color:#fff;padding:3px 8px;border-radius:3px;font-size:10pt;font-weight:bold;">${status}</span><br><br><b style="font-size:14pt;color:${statusColor};">${qr.marksAwarded}</b> / ${qr.marks}</td>
+        <td style="padding:8px;font-size:10pt;">
+          <b style="color:#1a3a5c;">Your Answer:</b> ${studentAns}<br><br>
+          <b style="color:#2d7a3d;">Correct Answer:</b> ${correctAns}
+        </td>
+        <td style="padding:8px;font-size:10pt;background:#e8f3ea;vertical-align:top;">
+          <b style="color:#2d7a3d;">Strengths:</b><br>• ${strengths}
+        </td>
+        <td style="padding:8px;font-size:10pt;background:#fae6e6;vertical-align:top;">
+          <b style="color:#a82828;">Weaknesses:</b><br>• ${weaknesses}
+        </td>
+        <td style="padding:8px;font-size:10pt;background:#fdf2e0;vertical-align:top;">
+          <b style="color:#c97c1e;">Improvements:</b><br>• ${improvements}
+        </td>
+      </tr>
+    `;
+  });
+
+  // Violation log
+  let violationRows = '';
+  if(state.violations.length === 0){
+    violationRows = '<tr><td colspan="3" style="padding:14px;text-align:center;color:#2d7a3d;font-weight:bold;">✓ No integrity violations recorded. Excellent conduct.</td></tr>';
+  } else {
+    state.violations.forEach((v,i)=>{
+      const mm = Math.floor(v.elapsed/60);
+      const ss = v.elapsed % 60;
+      violationRows += `<tr><td style="padding:8px;text-align:center;"><b>${i+1}</b></td><td style="padding:8px;">${escapeHtml(v.reason)}</td><td style="padding:8px;text-align:center;">${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')} elapsed</td></tr>`;
+    });
+  }
+
+  // Section summary table
+  let secSummaryRows = '';
+  ['A','B','C','D'].forEach(s=>{
+    const info = SECTION_INFO[s];
+    const sc = r.sectionScores[s];
+    const sPct = ((sc.scored/sc.total)*100).toFixed(1);
+    let level = 'Excellent', levelColor = '#2d7a3d';
+    if(sPct < 50){ level = 'Needs Improvement'; levelColor = '#a82828'; }
+    else if(sPct < 75){ level = 'Developing'; levelColor = '#c97c1e'; }
+    else if(sPct < 90){ level = 'Proficient'; levelColor = '#b8860b'; }
+    secSummaryRows += `<tr>
+      <td style="padding:10px;background:#1a3a5c;color:#fff;font-weight:bold;text-align:center;">Section ${s}</td>
+      <td style="padding:10px;">${info.title.replace(/^Section [A-D] — /,'')}</td>
+      <td style="padding:10px;text-align:center;font-weight:bold;color:${levelColor};font-size:13pt;">${sc.scored} / ${sc.total}</td>
+      <td style="padding:10px;text-align:center;font-weight:bold;">${sPct}%</td>
+      <td style="padding:10px;text-align:center;color:${levelColor};font-weight:bold;">${level}</td>
+    </tr>`;
+  });
+
+  // KSA summary
+  let ksaRows = '';
+  ['K','S','A'].forEach(k=>{
+    const sc = r.ksaScores[k];
+    if(sc.total === 0) return;
+    const kPct = ((sc.scored/sc.total)*100).toFixed(1);
+    const ksaName = k==='K'?'Knowledge':(k==='S'?'Skills':'Attitudes');
+    const ksaDesc = k==='K'?'Recall of facts and definitions':(k==='S'?'Application of procedures and data interpretation':'Critical thinking, evaluation, synthesis');
+    ksaRows += `<tr>
+      <td style="padding:10px;background:#c97c1e;color:#fff;font-weight:bold;text-align:center;">${k}</td>
+      <td style="padding:10px;"><b>${ksaName}</b><br><span style="font-size:10pt;color:#5a5a5a;">${ksaDesc}</span></td>
+      <td style="padding:10px;text-align:center;font-weight:bold;font-size:13pt;">${sc.scored.toFixed(1)} / ${sc.total}</td>
+      <td style="padding:10px;text-align:center;font-weight:bold;">${kPct}%</td>
+    </tr>`;
+  });
+
+  // Bloom summary
+  let bloomRows = '';
+  Object.keys(r.bloomScores).forEach(b=>{
+    const sc = r.bloomScores[b];
+    const bPct = ((sc.scored/sc.total)*100).toFixed(1);
+    bloomRows += `<tr>
+      <td style="padding:10px;background:#1a3a5c;color:#fff;font-weight:bold;text-align:center;">${b}</td>
+      <td style="padding:10px;text-align:center;font-weight:bold;font-size:13pt;">${sc.scored} / ${sc.total}</td>
+      <td style="padding:10px;text-align:center;font-weight:bold;">${bPct}%</td>
+    </tr>`;
+  });
+
+  // Overall recommendations
+  const recommendations = generateRecommendations(r);
+  let recHtml = '';
+  recommendations.forEach((rec,i)=>{
+    recHtml += `<tr><td style="padding:10px;background:#1a3a5c;color:#fff;font-weight:bold;text-align:center;width:40px;">${i+1}</td><td style="padding:10px;"><b style="color:#1a3a5c;">${escapeHtml(rec.title)}</b><br>${escapeHtml(rec.detail)}</td></tr>`;
+  });
+
+  // Build full HTML doc
+  const html = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Grading Report — ${escapeHtml(student.name)}</title>
+<!--[if gte mso 9]><xml>
+<w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument>
+</xml><![endif]-->
+<style>
+@page Section1 { size: A4; margin: 1in 0.9in; }
+div.Section1 { page: Section1; }
+body { font-family: 'Times New Roman', Times, serif; font-size: 11pt; color: #1a1a1a; line-height: 1.5; }
+h1 { font-size: 22pt; color: #1a3a5c; text-align: center; margin: 0 0 4pt 0; font-weight: bold; }
+h2 { font-size: 16pt; color: #1a3a5c; border-bottom: 2pt solid #b8860b; padding-bottom: 4pt; margin: 20pt 0 10pt 0; }
+h3 { font-size: 13pt; color: #1a3a5c; margin: 14pt 0 6pt 0; }
+h4 { font-size: 11pt; color: #1a3a5c; margin: 10pt 0 4pt 0; }
+p { margin: 0 0 8pt 0; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; }
+td, th { border: 1pt solid #8a7d65; padding: 6pt 8pt; vertical-align: top; font-size: 10pt; }
+.cover-title { font-size: 26pt; color: #1a3a5c; text-align: center; font-weight: bold; margin: 30pt 0 4pt 0; }
+.cover-subtitle { font-size: 13pt; color: #5a5a5a; text-align: center; font-style: italic; margin: 0 0 30pt 0; }
+.cover-meta { background: #f4efe4; border: 1pt solid #8a7d65; padding: 14pt; margin: 14pt 0; }
+.score-box { background: #1a3a5c; color: #fff; padding: 18pt; text-align: center; margin: 14pt 0; }
+.score-num { font-size: 48pt; font-weight: bold; }
+.grade-pill { display: inline-block; background: #b8860b; color: #fff; padding: 4pt 16pt; font-weight: bold; font-size: 13pt; margin-top: 6pt; }
+.section-banner-doc { background: #1a3a5c; color: #fff; padding: 8pt 12pt; margin: 14pt 0 8pt 0; }
+.section-banner-doc h2 { color: #fff; border: none; margin: 0; font-size: 14pt; }
+.callout { background: #f4efe4; border-left: 4pt solid #b8860b; padding: 10pt 14pt; margin: 10pt 0; }
+.callout-danger { background: #fae6e6; border-left: 4pt solid #a82828; padding: 10pt 14pt; margin: 10pt 0; }
+.callout-success { background: #e8f3ea; border-left: 4pt solid #2d7a3d; padding: 10pt 14pt; margin: 10pt 0; }
+.divider { border-top: 2pt solid #b8860b; margin: 20pt 0; }
+.center { text-align: center; }
+.small { font-size: 9pt; color: #5a5a5a; }
+</style>
+</head>
+<body>
+<div class="Section1">
+
+<!-- ============ COVER PAGE ============ -->
+<p class="small center" style="letter-spacing:3pt;text-transform:uppercase;color:#b8860b;font-weight:bold;margin-bottom:0;">Springer Nature Academic Assessment Series</p>
+<p class="cover-title">Detailed Grading Report</p>
+<p class="cover-subtitle">Laws of Genetics &amp; The Genetic Blueprint — Patterns of Inheritance<br>Module 2 (Lessons 5–8) · Grade 9 Science</p>
+
+<table style="border:none;">
+<tr style="background:#f4efe4;">
+<td style="border:1pt solid #8a7d65;padding:10pt;width:25%;"><b>Student Name</b></td>
+<td style="border:1pt solid #8a7d65;padding:10pt;width:25%;">${escapeHtml(student.name)}</td>
+<td style="border:1pt solid #8a7d65;padding:10pt;width:25%;"><b>Roll Number</b></td>
+<td style="border:1pt solid #8a7d65;padding:10pt;width:25%;">${escapeHtml(student.roll)}</td>
+</tr>
+<tr>
+<td style="border:1pt solid #8a7d65;padding:10pt;"><b>Class / Section</b></td>
+<td style="border:1pt solid #8a7d65;padding:10pt;">${escapeHtml(student.class)}</td>
+<td style="border:1pt solid #8a7d65;padding:10pt;"><b>Examination Date</b></td>
+<td style="border:1pt solid #8a7d65;padding:10pt;">${examDate}</td>
+</tr>
+<tr>
+<td style="border:1pt solid #8a7d65;padding:10pt;"><b>Report Generated</b></td>
+<td style="border:1pt solid #8a7d65;padding:10pt;">${reportDate}</td>
+<td style="border:1pt solid #8a7d65;padding:10pt;"><b>Time Taken</b></td>
+<td style="border:1pt solid #8a7d65;padding:10pt;">${durationStr} / 20:00</td>
+</tr>
+</table>
+
+<div class="score-box">
+<div style="font-size:11pt;letter-spacing:2pt;text-transform:uppercase;">Final Score</div>
+<div><span class="score-num">${r.totalScored}</span><span style="font-size:20pt;opacity:0.85;"> / ${r.totalMarks}</span></div>
+<div style="font-size:13pt;margin-top:4pt;">${pct.toFixed(1)}%</div>
+<div class="grade-pill">Grade: ${grade}</div>
+${state.cheated ? '<div style="margin-top:10pt;background:#a82828;color:#fff;padding:6pt 12pt;display:inline-block;font-weight:bold;">⚠ FLAGGED FOR ACADEMIC INTEGRITY REVIEW</div>' : '<div style="margin-top:10pt;background:#2d7a3d;color:#fff;padding:6pt 12pt;display:inline-block;font-weight:bold;">✓ No Integrity Violations</div>'}
+</div>
+
+<!-- ============ EXECUTIVE SUMMARY ============ -->
+<h2>1. Executive Summary</h2>
+<p>${generateExecutiveSummary(r, student, pct, grade, durationStr)}</p>
+
+<table>
+<tr style="background:#1a3a5c;color:#fff;">
+<th style="text-align:center;padding:8pt;">Correct</th>
+<th style="text-align:center;padding:8pt;">Partial</th>
+<th style="text-align:center;padding:8pt;">Incorrect / Blank</th>
+<th style="text-align:center;padding:8pt;">Violations</th>
+<th style="text-align:center;padding:8pt;">Total Score</th>
+</tr>
+<tr>
+<td style="text-align:center;padding:8pt;font-weight:bold;color:#2d7a3d;font-size:14pt;">${r.correctCount}</td>
+<td style="text-align:center;padding:8pt;font-weight:bold;color:#c97c1e;font-size:14pt;">${r.partialCount}</td>
+<td style="text-align:center;padding:8pt;font-weight:bold;color:#a82828;font-size:14pt;">${r.incorrectCount}</td>
+<td style="text-align:center;padding:8pt;font-weight:bold;color:${state.violations.length>0?'#a82828':'#2d7a3d'};font-size:14pt;">${state.violations.length}</td>
+<td style="text-align:center;padding:8pt;font-weight:bold;color:#1a3a5c;font-size:14pt;">${r.totalScored}/${r.totalMarks}</td>
+</tr>
+</table>
+
+<!-- ============ SECTION PERFORMANCE ============ -->
+<h2>2. Section-wise Performance Analysis</h2>
+<p>The table below summarises performance across the four examination sections. Each section tests a distinct cognitive skill set, ranging from objective recall (Section A) to higher-order synthesis (Section D).</p>
+<table>
+<tr style="background:#1a3a5c;color:#fff;">
+<th style="padding:10pt;">Section</th>
+<th style="padding:10pt;">Topic</th>
+<th style="padding:10pt;text-align:center;">Marks</th>
+<th style="padding:10pt;text-align:center;">Percentage</th>
+<th style="padding:10pt;text-align:center;">Proficiency Level</th>
+</tr>
+${secSummaryRows}
+</table>
+
+<div style="text-align:center;margin:14pt 0;">
+<h3>Section Performance — Bar Chart</h3>
+${sectionBarSVG}
+</div>
+
+<!-- ============ KSA FRAMEWORK ============ -->
+<h2>3. K-S-A Framework Analysis</h2>
+<p>The Knowledge-Skills-Attitudes (K-S-A) framework maps performance to three competency dimensions. <b>Knowledge (K)</b> measures factual recall, <b>Skills (S)</b> measures procedural application and data interpretation, and <b>Attitudes (A)</b> measures 21st-century critical thinking, evaluation, and synthesis capabilities.</p>
+<table>
+<tr style="background:#c97c1e;color:#fff;">
+<th style="padding:10pt;">Code</th>
+<th style="padding:10pt;">Dimension</th>
+<th style="padding:10pt;text-align:center;">Score</th>
+<th style="padding:10pt;text-align:center;">Percentage</th>
+</tr>
+${ksaRows}
+</table>
+
+<div style="text-align:center;margin:14pt 0;">
+<h3>KSA Competency — Radar Chart</h3>
+${ksaRadarSVG}
+</div>
+
+<!-- ============ BLOOM'S TAXONOMY ============ -->
+<h2>4. Bloom's Taxonomy Cognitive Load Analysis</h2>
+<p>Bloom's Taxonomy classifies cognitive demand into six hierarchical levels. This exam spans Remembering through Synthesising. The table below maps performance across these levels to identify cognitive strengths and developmental zones.</p>
+<table>
+<tr style="background:#1a3a5c;color:#fff;">
+<th style="padding:10pt;">Bloom's Level</th>
+<th style="padding:10pt;text-align:center;">Score</th>
+<th style="padding:10pt;text-align:center;">Percentage</th>
+</tr>
+${bloomRows}
+</table>
+
+<div style="text-align:center;margin:14pt 0;">
+<h3>Bloom's Taxonomy Coverage — Column Chart</h3>
+${bloomChartSVG}
+</div>
+
+<!-- ============ QUESTION-WISE ANALYSIS ============ -->
+<div class="section-banner-doc"><h2>5. Question-wise Detailed Analysis</h2></div>
+<p style="margin-top:8pt;">This section provides granular, question-by-question feedback including your response, the correct answer, marks awarded, identified strengths, weaknesses, and personalised improvement recommendations. Use this section to construct your targeted study plan.</p>
+
+<table style="margin-top:10pt;">
+<tr style="background:#1a3a5c;color:#fff;">
+<th style="padding:8pt;text-align:center;width:5%;">Q#</th>
+<th style="padding:8pt;text-align:center;width:11%;">Section / Level</th>
+<th style="padding:8pt;text-align:center;width:9%;">Status &amp; Marks</th>
+<th style="padding:8pt;width:20%;">Answer Comparison</th>
+<th style="padding:8pt;width:18%;">Strengths</th>
+<th style="padding:8pt;width:18%;">Weaknesses</th>
+<th style="padding:8pt;width:19%;">Areas for Improvement</th>
+</tr>
+${qAnalysisRows}
+</table>
+
+<!-- ============ PUNNETT SQUARE VISUAL ============ -->
+<h2>6. Punnett Square — Visual Diagnosis (Q11–Q13)</h2>
+<p>The diagram below reconstructs the Iᴬi × Iᴮi cross from Section C. Your submitted answers for Box X and Box Y are shown alongside the correct genotypes, enabling visual comparison of your Punnett-modelling accuracy.</p>
+<div style="text-align:center;margin:14pt 0;">
+${punnettSVG}
+</div>
+
+<div class="callout">
+<b>Figure 1 · The Master Equation</b> — This conceptual diagram anchors Question 14. It illustrates that phenotype is the joint product of genotype (Genes) and environmental influence (Environment), not genotype alone.
+<div style="text-align:center;margin-top:10pt;">${masterEqSVG}</div>
+</div>
+
+<!-- ============ BIOLOGICAL HIERARCHY ============ -->
+<h2>7. Biological Hierarchy Smart-Art (Section B Diagnosis)</h2>
+<p>The smart-art below visualises the cellular hierarchy tested in Section B (Q6–Q10). Each tier represents a structural level, from the whole organism down to individual alleles. Mastering this hierarchy is essential for genetics literacy.</p>
+<div style="text-align:center;margin:14pt 0;">
+${hierarchySVG}
+</div>
+
+<!-- ============ INTEGRITY LOG ============ -->
+<h2>8. Academic Integrity Log</h2>
+<p>This log records all integrity-related events detected during the examination, including tab switches, fullscreen exits, blocked shortcuts, and copy/paste attempts. A clean log indicates sustained focus; flagged entries are timestamped for teacher review.</p>
+<table>
+<tr style="background:#1a3a5c;color:#fff;">
+<th style="padding:8pt;text-align:center;width:10%;">#</th>
+<th style="padding:8pt;width:65%;">Event Description</th>
+<th style="padding:8pt;text-align:center;width:25%;">Time Elapsed</th>
+</tr>
+${violationRows}
+</table>
+
+<!-- ============ RECOMMENDATIONS ============ -->
+<h2>9. Personalised Study Recommendations</h2>
+<p>Based on your performance profile, the following targeted recommendations are prioritised for your individual learning needs. Address these items sequentially over the next 2–3 weeks to consolidate weak areas before re-assessment.</p>
+<table>
+<tr style="background:#1a3a5c;color:#fff;">
+<th style="padding:10pt;text-align:center;width:10%;">Priority</th>
+<th style="padding:10pt;">Recommendation</th>
+</tr>
+${recHtml}
+</table>
+
+<!-- ============ OVERALL COMMENTS ============ -->
+<h2>10. Overall Teacher Comments</h2>
+<div class="callout-success">
+<p style="margin:0;"><b>Strengths to Celebrate:</b> ${generateOverallStrengths(r)}</p>
+</div>
+<div class="callout-danger">
+<p style="margin:0;"><b>Focus Areas for Growth:</b> ${generateOverallWeaknesses(r)}</p>
+</div>
+<div class="callout">
+<p style="margin:0;"><b>Next Steps:</b> ${generateNextSteps(r, grade)}</p>
+</div>
+
+<div class="divider"></div>
+<p class="small center" style="margin-top:20pt;color:#5a5a5a;font-style:italic;">
+Prepared in accordance with Springer Nature formatting guidelines · K-S-A Framework · Bloom's Taxonomy · Cambridge PET/FCE Styles · 21st Century Skills<br>
+— End of Grading Report —
+</p>
+
+</div>
+</body>
+</html>
+  `;
+
+  // Convert to blob and download
+  const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const safeName = (student.name||'Student').replace(/[^a-zA-Z0-9]/g,'_');
+  a.download = 'Grading_Report_'+safeName+'_'+new Date().toISOString().slice(0,10)+'.doc';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+}
+
+function escapeHtml(s){
+  if(s === null || s === undefined) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ====================== CHART BUILDERS (SVG) ======================
+function buildSectionBarChart(r){
+  const sections = ['A','B','C','D'];
+  const data = sections.map(s=>{
+    const sc = r.sectionScores[s];
+    return { label:'Section '+s, pct:(sc.scored/sc.total)*100, scored:sc.scored, total:sc.total };
+  });
+  const W=520, H=240, padL=50, padR=20, padT=30, padB=60;
+  const barW = (W-padL-padR)/data.length * 0.6;
+  const gap = (W-padL-padR)/data.length;
+  let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="font-family:Times New Roman,serif;">';
+  // Axes
+  svg += '<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="#1a3a5c" stroke-width="1.5"/>';
+  svg += '<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(H-padB)+'" stroke="#1a3a5c" stroke-width="1.5"/>';
+  // Y-axis labels (0, 25, 50, 75, 100)
+  for(let p=0;p<=100;p+=25){
+    const y = H-padB - (p/100)*(H-padT-padB);
+    svg += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#d4cfc4" stroke-width="0.5" stroke-dasharray="2,2"/>';
+    svg += '<text x="'+(padL-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#5a5a5a">'+p+'%</text>';
+  }
+  // Bars
+  data.forEach((d,i)=>{
+    const x = padL + i*gap + gap*0.2;
+    const h = (d.pct/100)*(H-padT-padB);
+    const y = H-padB-h;
+    let color = '#a82828';
+    if(d.pct >= 75) color = '#2d7a3d';
+    else if(d.pct >= 50) color = '#c97c1e';
+    else if(d.pct >= 25) color = '#b8860b';
+    svg += '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+h+'" fill="'+color+'" stroke="#1a3a5c" stroke-width="1"/>';
+    svg += '<text x="'+(x+barW/2)+'" y="'+(y-5)+'" text-anchor="middle" font-size="11" fill="#1a3a5c" font-weight="bold">'+Math.round(d.pct)+'%</text>';
+    svg += '<text x="'+(x+barW/2)+'" y="'+(H-padB+16)+'" text-anchor="middle" font-size="11" fill="#1a3a5c" font-weight="bold">'+d.label+'</text>';
+    svg += '<text x="'+(x+barW/2)+'" y="'+(H-padB+32)+'" text-anchor="middle" font-size="9" fill="#5a5a5a">'+d.scored+'/'+d.total+'</text>';
+  });
+  svg += '<text x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#1a3a5c" font-weight="bold">Section Performance Distribution</text>';
+  svg += '</svg>';
+  return svg;
+}
+
+function buildKSARadarChart(r){
+  const W=320, H=320, cx=W/2, cy=H/2, R=110;
+  const dims = [];
+  ['K','S','A'].forEach(k=>{
+    const sc = r.ksaScores[k];
+    if(sc.total > 0){
+      dims.push({ label:k+' · '+(k==='K'?'Knowledge':k==='S'?'Skills':'Attitudes'), pct:(sc.scored/sc.total)*100 });
+    }
+  });
+  if(dims.length < 3){
+    // Add zero ones
+    ['K','S','A'].forEach(k=>{
+      if(!dims.find(d=>d.label.startsWith(k))){
+        dims.push({ label:k+' · '+(k==='K'?'Knowledge':k==='S'?'Skills':'Attitudes'), pct:0 });
+      }
+    });
+  }
+  let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="font-family:Times New Roman,serif;">';
+  // Grid circles
+  for(let g=1;g<=4;g++){
+    const r2 = R*g/4;
+    let pts='';
+    for(let i=0;i<3;i++){
+      const ang = -Math.PI/2 + i*(2*Math.PI/3);
+      pts += (cx+r2*Math.cos(ang))+','+(cy+r2*Math.sin(ang))+' ';
+    }
+    svg += '<polygon points="'+pts.trim()+'" fill="none" stroke="#d4cfc4" stroke-width="0.7"/>';
+  }
+  // Axes
+  for(let i=0;i<3;i++){
+    const ang = -Math.PI/2 + i*(2*Math.PI/3);
+    svg += '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(ang))+'" y2="'+(cy+R*Math.sin(ang))+'" stroke="#1a3a5c" stroke-width="0.8"/>';
+    const lx = cx+(R+22)*Math.cos(ang);
+    const ly = cy+(R+22)*Math.sin(ang);
+    const label = dims[i].label;
+    const shortLabel = label.split(' · ')[0];
+    const longLabel = label.split(' · ')[1];
+    svg += '<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="13" fill="#1a3a5c" font-weight="bold">'+shortLabel+'</text>';
+    svg += '<text x="'+lx+'" y="'+(ly+13)+'" text-anchor="middle" font-size="9" fill="#5a5a5a">'+longLabel+'</text>';
+  }
+  // Data polygon
+  let dataPts='';
+  dims.forEach((d,i)=>{
+    const ang = -Math.PI/2 + i*(2*Math.PI/3);
+    const r2 = R*(d.pct/100);
+    dataPts += (cx+r2*Math.cos(ang))+','+(cy+r2*Math.sin(ang))+' ';
+  });
+  svg += '<polygon points="'+dataPts.trim()+'" fill="rgba(184,134,11,0.4)" stroke="#b8860b" stroke-width="2"/>';
+  // Data points
+  dims.forEach((d,i)=>{
+    const ang = -Math.PI/2 + i*(2*Math.PI/3);
+    const r2 = R*(d.pct/100);
+    const px = cx+r2*Math.cos(ang);
+    const py = cy+r2*Math.sin(ang);
+    svg += '<circle cx="'+px+'" cy="'+py+'" r="4" fill="#1a3a5c"/>';
+    svg += '<text x="'+px+'" y="'+(py-8)+'" text-anchor="middle" font-size="10" fill="#1a3a5c" font-weight="bold">'+Math.round(d.pct)+'%</text>';
+  });
+  svg += '<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#1a3a5c" font-weight="bold">KSA Competency Radar</text>';
+  svg += '</svg>';
+  return svg;
+}
+
+function buildBloomChart(r){
+  const levels = ['Remembering','Understanding','Applying','Analysing','Evaluating','Synthesising'];
+  const data = levels.map(l=>{
+    if(!r.bloomScores[l]) return { label:l, pct:0, scored:0, total:0 };
+    const sc = r.bloomScores[l];
+    return { label:l, pct:(sc.scored/sc.total)*100, scored:sc.scored, total:sc.total };
+  });
+  const W=520, H=220, padL=50, padR=20, padT=30, padB=70;
+  const barW = (W-padL-padR)/data.length * 0.65;
+  const gap = (W-padL-padR)/data.length;
+  let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="font-family:Times New Roman,serif;">';
+  svg += '<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="#1a3a5c" stroke-width="1.5"/>';
+  svg += '<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(H-padB)+'" stroke="#1a3a5c" stroke-width="1.5"/>';
+  for(let p=0;p<=100;p+=25){
+    const y = H-padB - (p/100)*(H-padT-padB);
+    svg += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#d4cfc4" stroke-width="0.5" stroke-dasharray="2,2"/>';
+    svg += '<text x="'+(padL-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#5a5a5a">'+p+'%</text>';
+  }
+  data.forEach((d,i)=>{
+    const x = padL + i*gap + gap*0.175;
+    const h = (d.pct/100)*(H-padT-padB);
+    const y = H-padB-h;
+    let color = '#a82828';
+    if(d.pct >= 75) color = '#2d7a3d';
+    else if(d.pct >= 50) color = '#c97c1e';
+    else if(d.pct >= 25) color = '#b8860b';
+    if(d.total === 0){ color = '#d4cfc4'; }
+    svg += '<rect x="'+x+'" y="'+(H-padB-Math.max(h,1))+'" width="'+barW+'" height="'+Math.max(h,1)+'" fill="'+color+'" stroke="#1a3a5c" stroke-width="1"/>';
+    if(d.total > 0){
+      svg += '<text x="'+(x+barW/2)+'" y="'+(y-5)+'" text-anchor="middle" font-size="10" fill="#1a3a5c" font-weight="bold">'+Math.round(d.pct)+'%</text>';
+    } else {
+      svg += '<text x="'+(x+barW/2)+'" y="'+(H-padB-5)+'" text-anchor="middle" font-size="9" fill="#999">N/A</text>';
+    }
+    svg += '<text x="'+(x+barW/2)+'" y="'+(H-padB+16)+'" text-anchor="middle" font-size="9" fill="#1a3a5c" font-weight="bold">'+d.label+'</text>';
+    svg += '<text x="'+(x+barW/2)+'" y="'+(H-padB+30)+'" text-anchor="middle" font-size="9" fill="#5a5a5a">'+d.scored+'/'+d.total+'</text>';
+  });
+  svg += '<text x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#1a3a5c" font-weight="bold">Bloom\'s Taxonomy Coverage</text>';
+  svg += '</svg>';
+  return svg;
+}
+
+function buildPunnettVisualization(studentAns){
+  const W=480, H=320;
+  const correct = { x:'IᴬIᴮ', y:'ii' };
+  const stuX = studentAns?.x || '—';
+  const stuY = studentAns?.y || '—';
+  const xOk = String(stuX).toUpperCase().replace(/\s/g,'') === 'IAIB' || stuX === 'IᴬIᴮ';
+  const yOk = String(stuY).toUpperCase().replace(/\s/g,'') === 'II' || stuY === 'ii';
+  let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="font-family:Times New Roman,serif;">';
+  // Title
+  svg += '<text x="'+(W/2)+'" y="20" text-anchor="middle" font-size="13" fill="#1a3a5c" font-weight="bold">Punnett Square — Iᴬi × Iᴮi Cross</text>';
+  // Table grid 3x3
+  const tx=60, ty=40, cw=120, ch=60;
+  // Headers
+  svg += '<rect x="'+tx+'" y="'+ty+'" width="'+cw+'" height="'+ch+'" fill="#1a3a5c"/>';
+  svg += '<text x="'+(tx+cw/2)+'" y="'+(ty+ch/2+5)+'" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold" font-style="italic">Gametes</text>';
+  svg += '<rect x="'+(tx+cw)+'" y="'+ty+'" width="'+cw+'" height="'+ch+'" fill="#f4efe4" stroke="#1a3a5c"/>';
+  svg += '<text x="'+(tx+cw+cw/2)+'" y="'+(ty+ch/2+5)+'" text-anchor="middle" font-size="15" fill="#1a3a5c" font-weight="bold" font-style="italic">Iᴬ</text>';
+  svg += '<rect x="'+(tx+2*cw)+'" y="'+ty+'" width="'+cw+'" height="'+ch+'" fill="#f4efe4" stroke="#1a3a5c"/>';
+  svg += '<text x="'+(tx+2*cw+cw/2)+'" y="'+(ty+ch/2+5)+'" text-anchor="middle" font-size="15" fill="#1a3a5c" font-weight="bold" font-style="italic">i</text>';
+  // Row 1
+  svg += '<rect x="'+tx+'" y="'+(ty+ch)+'" width="'+cw+'" height="'+ch+'" fill="#f4efe4" stroke="#1a3a5c"/>';
+  svg += '<text x="'+(tx+cw/2)+'" y="'+(ty+ch+ch/2+5)+'" text-anchor="middle" font-size="15" fill="#1a3a5c" font-weight="bold" font-style="italic">Iᴮ</text>';
+  // Box X
+  const xColor = xOk ? '#e8f3ea' : '#fae6e6';
+  svg += '<rect x="'+(tx+cw)+'" y="'+(ty+ch)+'" width="'+cw+'" height="'+ch+'" fill="'+xColor+'" stroke="'+(xOk?'#2d7a3d':'#a82828')+'" stroke-width="2"/>';
+  svg += '<text x="'+(tx+cw+cw/2)+'" y="'+(ty+ch+22)+'" text-anchor="middle" font-size="14" fill="#1a3a5c" font-weight="bold">Box X</text>';
+  svg += '<text x="'+(tx+cw+cw/2)+'" y="'+(ty+ch+42)+'" text-anchor="middle" font-size="13" fill="'+(xOk?'#2d7a3d':'#a82828')+'" font-weight="bold">Your: '+escapeHtml(stuX)+'</text>';
+  svg += '<text x="'+(tx+cw+cw/2)+'" y="'+(ty+ch+56)+'" text-anchor="middle" font-size="11" fill="#2d7a3d">Correct: IᴬIᴮ</text>';
+  // Box TR (Iᴮi)
+  svg += '<rect x="'+(tx+2*cw)+'" y="'+(ty+ch)+'" width="'+cw+'" height="'+ch+'" fill="#fff" stroke="#1a3a5c"/>';
+  svg += '<text x="'+(tx+2*cw+cw/2)+'" y="'+(ty+ch+ch/2-2)+'" text-anchor="middle" font-size="14" fill="#1a3a5c" font-weight="bold">Iᴮi</text>';
+  svg += '<text x="'+(tx+2*cw+cw/2)+'" y="'+(ty+ch+ch/2+14)+'" text-anchor="middle" font-size="10" fill="#5a5a5a">Type B</text>';
+  // Row 2
+  svg += '<rect x="'+tx+'" y="'+(ty+2*ch)+'" width="'+cw+'" height="'+ch+'" fill="#f4efe4" stroke="#1a3a5c"/>';
+  svg += '<text x="'+(tx+cw/2)+'" y="'+(ty+2*ch+ch/2+5)+'" text-anchor="middle" font-size="15" fill="#1a3a5c" font-weight="bold" font-style="italic">i</text>';
+  // Box BL (Iᴬi)
+  svg += '<rect x="'+(tx+cw)+'" y="'+(ty+2*ch)+'" width="'+cw+'" height="'+ch+'" fill="#fff" stroke="#1a3a5c"/>';
+  svg += '<text x="'+(tx+cw+cw/2)+'" y="'+(ty+2*ch+ch/2-2)+'" text-anchor="middle" font-size="14" fill="#1a3a5c" font-weight="bold">Iᴬi</text>';
+  svg += '<text x="'+(tx+cw+cw/2)+'" y="'+(ty+2*ch+ch/2+14)+'" text-anchor="middle" font-size="10" fill="#5a5a5a">Type A</text>';
+  // Box Y
+  const yColor = yOk ? '#e8f3ea' : '#fae6e6';
+  svg += '<rect x="'+(tx+2*cw)+'" y="'+(ty+2*ch)+'" width="'+cw+'" height="'+ch+'" fill="'+yColor+'" stroke="'+(yOk?'#2d7a3d':'#a82828')+'" stroke-width="2"/>';
+  svg += '<text x="'+(tx+2*cw+cw/2)+'" y="'+(ty+2*ch+22)+'" text-anchor="middle" font-size="14" fill="#1a3a5c" font-weight="bold">Box Y</text>';
+  svg += '<text x="'+(tx+2*cw+cw/2)+'" y="'+(ty+2*ch+42)+'" text-anchor="middle" font-size="13" fill="'+(yOk?'#2d7a3d':'#a82828')+'" font-weight="bold">Your: '+escapeHtml(stuY)+'</text>';
+  svg += '<text x="'+(tx+2*cw+cw/2)+'" y="'+(ty+2*ch+56)+'" text-anchor="middle" font-size="11" fill="#2d7a3d">Correct: ii</text>';
+  svg += '</svg>';
+  return svg;
+}
+
+function buildHierarchyDiagram(r){
+  // Section B performance per question
+  const qIds = [6,7,8,9,10];
+  const labels = ['Cells','Chromosomes','Genes','Alleles','Sexual Reproduction'];
+  const W=520, H=280;
+  let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="font-family:Times New Roman,serif;">';
+  svg += '<text x="'+(W/2)+'" y="20" text-anchor="middle" font-size="13" fill="#1a3a5c" font-weight="bold">Biological Hierarchy — Section B Performance</text>';
+  const levels = [
+    { y:60, label:'Organism', sub:'(Human Body)', qid:null },
+    { y:110, label:'Cells (Q6)', sub:labels[0], qid:6 },
+    { y:160, label:'Chromosomes (Q7)', sub:labels[1], qid:7 },
+    { y:210, label:'Genes (Q8)', sub:labels[2], qid:8 },
+    { y:260, label:'Alleles (Q9)', sub:labels[3], qid:9 }
+  ];
+  levels.forEach((lv,i)=>{
+    const isCorrect = lv.qid ? (r.questions.find(q=>q.id===lv.qid)?.isCorrect) : null;
+    let color = '#1a3a5c';
+    let bgColor = '#f4efe4';
+    if(isCorrect === true){ color = '#2d7a3d'; bgColor = '#e8f3ea'; }
+    else if(isCorrect === false){ color = '#a82828'; bgColor = '#fae6e6'; }
+    if(i>0){
+      svg += '<line x1="160" y1="'+(levels[i-1].y+18)+'" x2="160" y2="'+(lv.y-2)+'" stroke="#b8860b" stroke-width="2"/>';
+      svg += '<polygon points="155,'+(lv.y-7)+' 165,'+(lv.y-7)+' 160,'+(lv.y)+'" fill="#b8860b"/>';
+    }
+    svg += '<rect x="60" y="'+(lv.y-15)+'" width="200" height="34" fill="'+bgColor+'" stroke="'+color+'" stroke-width="1.5" rx="4"/>';
+    svg += '<text x="160" y="'+(lv.y+5)+'" text-anchor="middle" font-size="13" fill="'+color+'" font-weight="bold">'+lv.label+'</text>';
+    if(lv.sub){
+      svg += '<text x="290" y="'+(lv.y+5)+'" font-size="11" fill="#5a5a5a">→ '+lv.sub+'</text>';
+    }
+    if(isCorrect === true){
+      svg += '<text x="430" y="'+(lv.y+5)+'" font-size="13" fill="#2d7a3d" font-weight="bold">✓ Correct</text>';
+    } else if(isCorrect === false){
+      svg += '<text x="430" y="'+(lv.y+5)+'" font-size="13" fill="#a82828" font-weight="bold">✗ Incorrect</text>';
+    }
+  });
+  // Q10 separate (sexual reproduction)
+  const q10 = r.questions.find(q=>q.id===10);
+  const q10color = q10?.isCorrect ? '#2d7a3d' : '#a82828';
+  svg += '<rect x="320" y="100" width="180" height="34" fill="'+(q10?.isCorrect?'#e8f3ea':'#fae6e6')+'" stroke="'+q10color+'" stroke-width="1.5" rx="4"/>';
+  svg += '<text x="410" y="120" text-anchor="middle" font-size="12" fill="'+q10color+'" font-weight="bold">Sexual Reproduction (Q10)</text>';
+  svg += '<line x1="260" y1="125" x2="320" y2="117" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="3,2"/>';
+  svg += '<polygon points="315,114 322,114 318,121" fill="#b8860b"/>';
+  svg += '</svg>';
+  return svg;
+}
+
+function buildMasterEquation(){
+  const W=480, H=120;
+  let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="font-family:Times New Roman,serif;">';
+  svg += '<rect x="20" y="35" width="120" height="50" fill="#fff" stroke="#1a3a5c" stroke-width="2" rx="4"/>';
+  svg += '<text x="80" y="60" text-anchor="middle" font-size="16" fill="#1a3a5c" font-weight="bold">Genes</text>';
+  svg += '<text x="80" y="78" text-anchor="middle" font-size="10" fill="#5a5a5a">(Genotype)</text>';
+  svg += '<text x="170" y="65" text-anchor="middle" font-size="26" fill="#b8860b" font-weight="bold">+</text>';
+  svg += '<rect x="190" y="35" width="140" height="50" fill="#fff" stroke="#1a3a5c" stroke-width="2" rx="4"/>';
+  svg += '<text x="260" y="60" text-anchor="middle" font-size="16" fill="#1a3a5c" font-weight="bold">Environment</text>';
+  svg += '<text x="260" y="78" text-anchor="middle" font-size="10" fill="#5a5a5a">(External factors)</text>';
+  svg += '<text x="360" y="65" text-anchor="middle" font-size="26" fill="#b8860b" font-weight="bold">=</text>';
+  svg += '<rect x="380" y="30" width="90" height="60" fill="#1a3a5c" stroke="#0f2440" stroke-width="2" rx="4"/>';
+  svg += '<text x="425" y="58" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">Phenotype</text>';
+  svg += '<text x="425" y="76" text-anchor="middle" font-size="9" fill="#d4a017">(Observed trait)</text>';
+  svg += '<text x="'+(W/2)+'" y="110" text-anchor="middle" font-size="11" fill="#5a5a5a" font-style="italic">"The code proposes; the environment disposes."</text>';
+  svg += '</svg>';
+  return svg;
+}
+
+// ====================== NARRATIVE GENERATORS ======================
+function generateExecutiveSummary(r, student, pct, grade, durationStr){
+  const name = student.name || 'The student';
+  let summary = name + ' completed the Module 2 Genetics examination on ' + (student.date ? new Date(student.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) : 'the scheduled date') + ', achieving a final score of <b>' + r.totalScored + ' out of ' + r.totalMarks + '</b> (' + pct.toFixed(1) + '%), corresponding to <b>Grade ' + grade + '</b>. The examination was completed in ' + durationStr + ' against an allotted 20 minutes. ';
+
+  if(pct >= 80){
+    summary += 'This performance demonstrates strong mastery of Mendelian genetics, the biological hierarchy, and analytical reasoning with Punnett squares. ' + name + ' shows particular strength in recalling foundational concepts and applying them to structured problems. ';
+  } else if(pct >= 60){
+    summary += 'This performance indicates a solid foundational understanding of genetics with some areas requiring consolidation. ' + name + ' demonstrates competence in core concepts but would benefit from additional practice with higher-order analysis and synthesis. ';
+  } else if(pct >= 40){
+    summary += 'This performance indicates partial understanding with significant gaps in core genetic concepts. Targeted revision of Mendel\'s laws, the cellular hierarchy, and Punnett-square modelling is recommended before progressing to Module 3. ';
+  } else {
+    summary += 'This performance indicates substantial gaps in foundational genetics knowledge. Comprehensive re-study of Module 2 (Lessons 5–8) is strongly recommended, with particular focus on Mendel\'s three laws, the biological hierarchy, and basic probability calculations. ';
+  }
+
+  summary += 'Across the four sections, ' + name + ' answered <b>' + r.correctCount + ' questions fully correctly</b>, earned partial credit on <b>' + r.partialCount + ' questions</b>, and left <b>' + r.incorrectCount + ' questions</b> without credit. ';
+
+  if(state.violations.length > 0){
+    summary += 'The examination was flagged for academic integrity review due to <b>' + state.violations.length + ' integrity violation(s)</b> recorded during the session. These events are detailed in Section 8 of this report. ';
+  } else {
+    summary += 'No academic integrity violations were recorded, indicating sustained focus throughout the examination. ';
+  }
+
+  summary += 'The detailed analysis that follows breaks down performance by section, cognitive level (Bloom\'s Taxonomy), competency framework (K-S-A), and individual question, concluding with personalised study recommendations.';
+
+  return summary;
+}
+
+function generateOverallStrengths(r){
+  const strengths = [];
+  if(r.sectionScores.A.scored >= 4) strengths.push('strong recall of Mendel\'s laws (Section A: '+r.sectionScores.A.scored+'/5)');
+  if(r.sectionScores.B.scored >= 4) strengths.push('solid grasp of the biological hierarchy from cells to alleles (Section B: '+r.sectionScores.B.scored+'/5)');
+  if(r.sectionScores.C.scored >= 4) strengths.push('confident Punnett-square modelling and probability calculation (Section C: '+r.sectionScores.C.scored+'/6)');
+  if(r.sectionScores.D.scored >= 3) strengths.push('developed critical-thinking and synthesis skills (Section D: '+r.sectionScores.D.scored+'/4)');
+  if(r.ksaScores.K.scored/r.ksaScores.K.total >= 0.7) strengths.push('robust knowledge-base recall ('+Math.round(r.ksaScores.K.scored/r.ksaScores.K.total*100)+'%)');
+  if(r.ksaScores.S.scored/r.ksaScores.S.total >= 0.7) strengths.push('procedural skills in data interpretation ('+Math.round(r.ksaScores.S.scored/r.ksaScores.S.total*100)+'%)');
+  if(r.ksaScores.A.total > 0 && r.ksaScores.A.scored/r.ksaScores.A.total >= 0.7) strengths.push('21st-century critical-thinking competencies ('+Math.round(r.ksaScores.A.scored/r.ksaScores.A.total*100)+'%)');
+  if(state.violations.length === 0) strengths.push('sustained focus with zero integrity violations');
+
+  if(strengths.length === 0) return 'Identified strengths are limited at this performance level. Focus first on consolidating foundational knowledge before celebrating specific competencies.';
+  return strengths.join('; ') + '.';
+}
+
+function generateOverallWeaknesses(r){
+  const weaknesses = [];
+  if(r.sectionScores.A.scored <= 2) weaknesses.push('Mendel\'s three laws need reinforcement (Section A: '+r.sectionScores.A.scored+'/5)');
+  if(r.sectionScores.B.scored <= 2) weaknesses.push('biological hierarchy vocabulary requires memorisation (Section B: '+r.sectionScores.B.scored+'/5)');
+  if(r.sectionScores.C.scored <= 3) weaknesses.push('Punnett-square modelling and probability reasoning need structured practice (Section C: '+r.sectionScores.C.scored+'/6)');
+  if(r.sectionScores.D.scored <= 2) weaknesses.push('extended analytical writing in genetics requires scaffolding (Section D: '+r.sectionScores.D.scored+'/4)');
+  if(r.ksaScores.K.total > 0 && r.ksaScores.K.scored/r.ksaScores.K.total < 0.6) weaknesses.push('foundational knowledge recall ('+Math.round(r.ksaScores.K.scored/r.ksaScores.K.total*100)+'%)');
+  if(r.ksaScores.S.total > 0 && r.ksaScores.S.scored/r.ksaScores.S.total < 0.6) weaknesses.push('procedural application skills ('+Math.round(r.ksaScores.S.scored/r.ksaScores.S.total*100)+'%)');
+  if(r.ksaScores.A.total > 0 && r.ksaScores.A.scored/r.ksaScores.A.total < 0.6) weaknesses.push('critical-thinking and synthesis ('+Math.round(r.ksaScores.A.scored/r.ksaScores.A.total*100)+'%)');
+  if(state.violations.length > 0) weaknesses.push('examination-conduct focus ('+state.violations.length+' integrity violation(s) logged)');
+
+  if(weaknesses.length === 0) return 'No significant weaknesses identified at this performance level. Continue challenging yourself with extension material.';
+  return weaknesses.join('; ') + '.';
+}
+
+function generateNextSteps(r, grade){
+  if(grade === 'A+' || grade === 'A'){
+    return 'Begin previewing Module 3 (Lessons 9–12) on molecular genetics and DNA replication. Consider mentoring peers who scored below 70%. Participate in the upcoming inter-class Biology Olympiad selection.';
+  } else if(grade === 'B'){
+    return 'Schedule a 30-minute focused review session on the weakest section identified above. Complete the supplementary practice pack (available from your teacher) before re-attempting the parallel form of this assessment in two weeks.';
+  } else if(grade === 'C'){
+    return 'Attend the after-school Genetics Clinic on Thursdays for the next 3 weeks. Re-study Lessons 5–8 with the video companion pack. Schedule a re-assessment within 14 days after completing the consolidation exercises.';
+  } else if(grade === 'D'){
+    return 'Mandatory re-study of Module 2 (Lessons 5–8) is required. Meet with your biology teacher within 5 school days to develop a personalised remediation plan. Complete all chapter-end exercises before re-assessment.';
+  } else {
+    return 'Comprehensive re-study of the entire Module 2 is required with teacher-led tutorial support. Re-attempt the examination only after demonstrating mastery on the diagnostic re-test. Parental conference recommended to align home-study support.';
+  }
+}
+
+function generateRecommendations(r){
+  const recs = [];
+  // Section-based recs
+  if(r.sectionScores.A.scored < 4){
+    recs.push({
+      title: 'Reinforce Mendel\'s Three Laws',
+      detail: 'Create a one-page summary contrasting the Law of Segregation, Law of Independent Assortment, and Law of Dominance. Use a comparison table with definitions, mechanisms, and example crosses. Re-attempt Section A questions after 48 hours.'
+    });
+  }
+  if(r.sectionScores.B.scored < 4){
+    recs.push({
+      title: 'Memorise the Biological Hierarchy',
+      detail: 'Build a mnemonic for the sequence: Organism → Cells → Chromosomes → Genes → Alleles. Example: "Only Cats Chase Gray Animals". Create flashcards and review daily for 7 days.'
+    });
+  }
+  if(r.sectionScores.C.scored < 5){
+    recs.push({
+      title: 'Practise Punnett-Square Modelling',
+      detail: 'Complete 10 monohybrid and 5 dihybrid cross problems. For each, draw the Punnett square, label gametes, fill all four boxes, and calculate phenotype probabilities. Focus on codominance (ABO blood) and incomplete dominance (snapdragon colour) examples.'
+    });
+  }
+  if(r.sectionScores.D.scored < 3){
+    recs.push({
+      title: 'Develop Analytical Writing in Science',
+      detail: 'Use the PEEL framework (Point, Evidence, Explanation, Link) for genetics essay responses. Practise writing 100-word responses to "contrast" and "evaluate" prompts. Have a peer review using the rubric provided in the answer key.'
+    });
+  }
+  // KSA recs
+  if(r.ksaScores.K.total > 0 && r.ksaScores.K.scored/r.ksaScores.K.total < 0.7){
+    recs.push({
+      title: 'Strengthen Knowledge Recall',
+      detail: 'Allocate 15 minutes daily to spaced-repetition review of key genetic terms: allele, genotype, phenotype, homozygous, heterozygous, codominance, incomplete dominance, polygenic inheritance. Use Anki or Quizlet for systematic review.'
+    });
+  }
+  if(r.ksaScores.S.total > 0 && r.ksaScores.S.scored/r.ksaScores.S.total < 0.7){
+    recs.push({
+      title: 'Build Procedural Skills',
+      detail: 'Work through the worked examples in Lessons 6 and 7 step-by-step. Replicate each example without looking at the solution, then check. Repeat until 90% accuracy is achieved on independent attempts.'
+    });
+  }
+  if(r.ksaScores.A.total > 0 && r.ksaScores.A.scored/r.ksaScores.A.total < 0.7){
+    recs.push({
+      title: 'Cultivate Critical-Thinking Attitudes',
+      detail: 'Read one popular-science article per week on genetics (e.g., from Nature News, Science Daily). Write a 150-word reflection connecting the article to Module 2 concepts. Discuss in study groups to develop evaluation and synthesis skills.'
+    });
+  }
+  // Integrity rec
+  if(state.violations.length > 0){
+    recs.push({
+      title: 'Examination Conduct Reflection',
+      detail: 'Review the integrity log in Section 8. Identify the trigger for each violation (e.g., curiosity, distraction, anxiety). Develop a focus strategy: close all other tabs before starting, silence notifications, and inform family members of the examination window.'
+    });
+  }
+  // Always add cross-topic rec
+  recs.push({
+    title: 'Connect Module 2 to Real-World Genetics',
+    detail: 'Investigate one real-world application of Mendelian genetics (e.g., plant breeding, genetic counselling, forensic DNA analysis). Write a 200-word essay linking the application to at least three concepts from Module 2. This builds transfer and synthesis skills.'
+  });
+  return recs;
+}
+
+// ====================== INIT ======================
+(function init(){
+  // Set default date
+  document.getElementById('studentDate').value = new Date().toISOString().slice(0,10);
+})();
+</script>
+</body>
+</html>
